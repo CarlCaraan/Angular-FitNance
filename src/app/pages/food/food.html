@@ -1,4 +1,4 @@
-<div class="min-h-screen p-4 bg-[var(--background-color)] text-[var(--primary-font-color)]">
+<div class="p-4 md:px-10 md:py-8 bg-[var(--background-color)] text-[var(--primary-font-color)]">
 
     <div class="max-w-full mx-auto">
 
@@ -6,24 +6,20 @@
         <!-- HEADER -->
         <!-- ========================= -->
 
-        <div class="mb-4 flex items-center justify-between gap-3">
+        <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
 
             <!-- TITLE -->
             <div>
-                <h1 class="text-lg font-bold text-[var(--primary-font-color)]">
+                <h1 class="text-2xl font-extrabold text-[var(--primary-font-color)]">
                     Food List
                 </h1>
-
-                <p class="text-xs text-[var(--secondary-font-color)]">
-                    View and manage available foods.
-                </p>
             </div>
 
             <!-- ACTIONS -->
             <div class="flex items-center gap-2">
 
                 <!-- DELETE -->
-                <button matIconButton type="button" aria-label="Delete food" [disabled]="selectedFoodIds.size === 0"
+                <button matIconButton type="button" class="danger-icon" aria-label="Delete selected foods" [disabled]="selectedFoodIds.size === 0"
                     (click)="deleteFood()">
                     <mat-icon>delete_outline</mat-icon>
                 </button>
@@ -48,20 +44,16 @@
             <!-- SEARCH -->
             <div class="relative flex-1">
 
-                <input type="text" [(ngModel)]="search" (keyup.enter)="onSearch()" placeholder="Search by food name"
+                <input type="text" [(ngModel)]="search" (keyup.enter)="onSearch()" aria-label="Search foods" placeholder="Search by food name"
                     class="w-full px-3 py-1.5 pr-10 rounded-lg text-sm
                       bg-[var(--surface-color)]
                       text-[var(--primary-font-color)]
                       border border-[var(--border-color)]
-                      placeholder:text-[var(--secondary-font-color)]
-                      focus:outline-none
-                      focus:ring-1
-                      focus:ring-[var(--primary-color)]
-                      focus:border-[var(--primary-color)]" />
+                      placeholder:text-[var(--secondary-font-color)]" />
 
                 @if (search) {
 
-                <button type="button" (click)="clearSearch()" class="absolute right-2 top-1/2 -translate-y-1/2
+                <button type="button" (click)="clearSearch()" aria-label="Clear search" class="cursor-pointer absolute right-2 top-1/2 -translate-y-1/2
                        text-[var(--secondary-font-color)]
                        hover:text-[var(--primary-font-color)]">
 
@@ -81,14 +73,10 @@
 
             <div class="w-full md:w-48">
 
-                <select [ngModel]="foodSource()" (ngModelChange)="onFoodSourceChange($event)" class="w-full px-3 py-1.5 rounded-lg text-sm
+                <select aria-label="Food source" [ngModel]="foodSource()" (ngModelChange)="onFoodSourceChange($event)" class="w-full px-3 py-1.5 rounded-lg text-sm
                bg-[var(--surface-color)]
                text-[var(--primary-font-color)]
-               border border-[var(--border-color)]
-               focus:outline-none
-               focus:ring-1
-               focus:ring-[var(--primary-color)]
-               focus:border-[var(--primary-color)]">
+               border border-[var(--border-color)]">
 
                     <option value="all">
                         All Foods
@@ -151,7 +139,7 @@
                 </mat-icon>
 
                 <p class="mt-1 text-xs text-[var(--secondary-font-color)]">
-                    No foods found.
+                    No foods found. Try another name, or add your own food.
                 </p>
 
             </div>
@@ -161,7 +149,7 @@
             <!-- Food Table -->
             @else {
 
-            <div class="overflow-x-auto">
+            <div tabindex="0" role="region" aria-label="Foods" class="overflow-x-auto">
 
                 <table class="w-full text-xs">
 
@@ -171,90 +159,94 @@
 
 
 
-                    <thead class="bg-[var(--accent-color)] text-[var(--primary-font-color)]">
+                    <thead class="table-head">
 
                         <tr class="text-left">
 
                             <!-- Select All -->
-                            <th class="px-3 py-2 font-semibold">
-                                <input type="checkbox" [checked]="isAllSelected()" [indeterminate]="isSomeSelected()"
+                            <th scope="col" class="px-3 py-2 font-semibold">
+                                <input type="checkbox" aria-label="Select all your foods on this page" [checked]="isAllSelected()" [indeterminate]="isSomeSelected()"
                                     (change)="toggleAll($event)" class="h-4 w-4 cursor-pointer" />
                             </th>
 
-                            <th class="px-3 py-2 font-semibold">
+                            <th scope="col" class="px-3 py-2 font-semibold">
                                 Food
                             </th>
 
-                            <th class="px-3 py-2 font-semibold">
+                            <th scope="col" class="px-3 py-2 font-semibold">
                                 Category
                             </th>
 
-                            <th class="px-3 py-2 font-semibold">
+                            <th scope="col" class="px-3 py-2 text-right font-semibold">
                                 Serving Size
                             </th>
 
-                            <th class="px-3 py-2 font-semibold">
+                            <th scope="col" class="px-3 py-2 font-semibold">
                                 Serving Unit
                             </th>
 
-                            <th class="px-3 py-2 font-semibold">
+                            <th scope="col" class="px-3 py-2 text-right font-semibold">
                                 Serving Grams
                             </th>
 
-                            <th class="px-3 py-2 font-semibold">
+                            <th scope="col" class="px-3 py-2 text-right font-semibold">
                                 Calories
                             </th>
 
-                            <th class="px-3 py-2 font-semibold">
+                            <th scope="col" class="px-3 py-2 text-right font-semibold">
                                 Protein
                             </th>
 
-                            <th class="px-3 py-2 font-semibold">
+                            <th scope="col" class="px-3 py-2 text-right font-semibold">
                                 Carbs
                             </th>
 
-                            <th class="px-3 py-2 font-semibold">
+                            <th scope="col" class="px-3 py-2 text-right font-semibold">
                                 Fat
                             </th>
 
-                            <th class="px-3 py-2 font-semibold">
+                            <th scope="col" class="px-3 py-2 text-right font-semibold">
                                 Fiber
                             </th>
 
-                            <th class="px-3 py-2 font-semibold">
+                            <th scope="col" class="px-3 py-2 text-right font-semibold">
                                 Sodium
                             </th>
 
-                            <th class="px-3 py-2 font-semibold">
+                            <th scope="col" class="px-3 py-2 text-right font-semibold">
                                 Sugar
                             </th>
 
-                            <th class="px-3 py-2 font-semibold">
+                            <th scope="col" class="px-3 py-2 text-right font-semibold">
                                 Cholesterol
                             </th>
 
-                            <th class="px-3 py-2 font-semibold">
+                            <th scope="col" class="px-3 py-2 font-semibold">
                                 Canned
                             </th>
 
-                            <th class="px-3 py-2 font-semibold">
+                            <th scope="col" class="px-3 py-2 font-semibold">
                                 Fast Food
                             </th>
 
-                            <th class="px-3 py-2 font-semibold">
+                            <th scope="col" class="px-3 py-2 font-semibold">
                                 Created By
                             </th>
 
-                            <th class="px-3 py-2 font-semibold">
+                            <th scope="col" class="px-3 py-2 font-semibold">
                                 Created Date
                             </th>
 
-                            <th class="px-3 py-2 font-semibold">
+                            <th scope="col" class="px-3 py-2 font-semibold">
                                 Modified By
                             </th>
 
-                            <th class="px-3 py-2 font-semibold">
+                            <th scope="col" class="px-3 py-2 font-semibold">
                                 Modified Date
+                            </th>
+
+                            <th scope="col" class="table-head sticky right-0 px-2 py-2 text-right font-semibold">
+                                <span class="sr-only">Actions</span>
                             </th>
 
                         </tr>
@@ -268,13 +260,13 @@
                         @for (food of foods(); track food.foodId) {
 
                         <tr (dblclick)="food.userId !== 'D' && editFood(food)"
-                            [class.cursor-pointer]="food.userId !== 'D'" class="cursor-pointer"
+                            [class.cursor-pointer]="food.userId !== 'D'"
                             class="border-b border-[var(--border-color)] hover:bg-[var(--background-color)]">
 
                             <!-- Checkbox -->
                             <td class="px-3 py-2">
 
-                                <input type="checkbox" [disabled]="food.userId === 'D'"
+                                <input type="checkbox" [disabled]="food.userId === 'D'" [attr.aria-label]="'Select ' + food.foodName"
                                     [checked]="selectedFoodIds.has(food.foodId)"
                                     (change)="toggleFoodSelection(food.foodId, $event)"
                                     class="h-4 w-4 cursor-pointer disabled:cursor-not-allowed" />
@@ -282,7 +274,7 @@
                             </td>
 
                             <!-- Food -->
-                            <td class="px-3 py-2" [class.text-[var(--primary-color)]]="food.userId !== 'D'"
+                            <td class="px-3 py-2" [class.text-[var(--link-color)]]="food.userId !== 'D'"
                                 [class.font-semibold]="food.userId !== 'D'">
                                 {{ food.foodName }}
                             </td>
@@ -293,8 +285,8 @@
                             </td>
 
                             <!-- Serving Size -->
-                            <td class="px-3 py-2">
-                                {{ food.servingSize }}
+                            <td class="px-3 py-2 text-right tabular-nums">
+                                {{ food.servingSize ?? '—' }}
                             </td>
 
                             <!-- Serving Unit -->
@@ -303,48 +295,48 @@
                             </td>
 
                             <!-- Serving Grams -->
-                            <td class="px-3 py-2">
-                                {{ food.servingGrams }}
+                            <td class="px-3 py-2 text-right tabular-nums">
+                                {{ food.servingGrams ?? '—' }}
                             </td>
 
                             <!-- Calories -->
-                            <td class="px-3 py-2">
-                                {{ food.calories }}
+                            <td class="px-3 py-2 text-right tabular-nums">
+                                {{ food.calories ?? '—' }}
                             </td>
 
                             <!-- Protein -->
-                            <td class="px-3 py-2">
-                                {{ food.protein }}
+                            <td class="px-3 py-2 text-right tabular-nums">
+                                {{ food.protein ?? '—' }}
                             </td>
 
                             <!-- Carbs -->
-                            <td class="px-3 py-2">
-                                {{ food.carbs }}
+                            <td class="px-3 py-2 text-right tabular-nums">
+                                {{ food.carbs ?? '—' }}
                             </td>
 
                             <!-- Fat -->
-                            <td class="px-3 py-2">
-                                {{ food.fat }}
+                            <td class="px-3 py-2 text-right tabular-nums">
+                                {{ food.fat ?? '—' }}
                             </td>
 
                             <!-- Fiber -->
-                            <td class="px-3 py-2">
-                                {{ food.fiber }}
+                            <td class="px-3 py-2 text-right tabular-nums">
+                                {{ food.fiber ?? '—' }}
                             </td>
 
                             <!-- Sodium -->
-                            <td class="px-3 py-2">
-                                {{ food.sodium }}
+                            <td class="px-3 py-2 text-right tabular-nums">
+                                {{ food.sodium ?? '—' }}
                             </td>
 
                             <!-- Sugar -->
-                            <td class="px-3 py-2">
-                                {{ food.sugar }}
+                            <td class="px-3 py-2 text-right tabular-nums">
+                                {{ food.sugar ?? '—' }}
                             </td>
 
                             <!-- Cholesterol -->
-                            <td class="px-3 py-2">
-                                {{ food.cholesterol }}
+                            <td class="px-3 py-2 text-right tabular-nums">
+                                {{ food.cholesterol ?? '—' }}
                             </td>
 
                             <!-- Canned -->
@@ -375,6 +367,16 @@
                             <!-- Modified Date -->
                             <td class="px-3 py-2">
                                 {{ food.modifiedDate ? (food.modifiedDate | date:'MM/dd/yyyy') : '-' }}
+                            </td>
+
+                            <!-- Edit -->
+                            <td class="sticky right-0 bg-[var(--surface-color)] px-2 text-right">
+                                @if (food.userId !== 'D') {
+                                <button matIconButton type="button" [attr.aria-label]="'Edit ' + food.foodName"
+                                    (click)="editFood(food)">
+                                    <mat-icon>edit</mat-icon>
+                                </button>
+                                }
                             </td>
 
                         </tr>

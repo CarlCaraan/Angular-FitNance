@@ -9,7 +9,9 @@ import { MatIconModule } from '@angular/material/icon';
 import { SettingsService } from '../../services/settings/settings.service';
 import { ChangePasswordRequest } from '../../models/settings/settings';
 import { MatDialog } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { ConfirmDialog } from '../../components/dialogs/confirm-dialog/confirm-dialog';
+import { version } from '../../../../package.json';
 import { AuthService } from '../../services/authentication/auth.service';
 
 @Component({
@@ -19,6 +21,8 @@ import { AuthService } from '../../services/authentication/auth.service';
   styleUrl: './settings.css',
 })
 export class Settings implements OnInit {
+  readonly version = version;
+
   themeForm;
 
   passwordForm!: ReturnType<FormBuilder['group']>;
@@ -60,6 +64,7 @@ export class Settings implements OnInit {
     private dialog: MatDialog,
     private authService: AuthService,
     private router: Router,
+    private snackBar: MatSnackBar,
   ) {
     this.themeForm = this.fb.group({
       themeProfile: ['system'],
@@ -312,6 +317,9 @@ export class Settings implements OnInit {
     this.themeService.updateUserTheme(username, this.currentTheme).subscribe({
       error: (error) => {
         console.error('Failed to update user theme:', error);
+        this.snackBar.open('Could not save your theme. It will reset when you sign in again.', 'Close', {
+          duration: 5000,
+        });
       },
     });
   }
@@ -341,7 +349,7 @@ export class Settings implements OnInit {
         title: 'Change Password?',
         message:
           'Are you sure you want to change your password? You will be logged out after changing your password.',
-        icon: '🔐',
+        icon: 'lock',
         confirmText: 'Change Password',
         cancelText: 'Cancel',
       },
@@ -377,7 +385,6 @@ export class Settings implements OnInit {
     this.settingsService.changePassword(request).subscribe({
       next: (response) => {
         // API successfully responded.
-        console.log('Change Password Response:', response);
 
         // Ibalik ang loading state.
         this.isChangingPassword = false;
@@ -406,6 +413,7 @@ export class Settings implements OnInit {
         }
 
         console.error('Change Password Error:', error);
+        this.snackBar.open(message ?? 'Could not change your password.', 'Close', { duration: 5000 });
       },
     });
   }

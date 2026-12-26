@@ -131,7 +131,6 @@ export class Food implements OnInit {
           this.loadingService.start();
           this.foodService.deleteFood([result.foodId]).subscribe({
             next: () => {
-              console.log('Undo successful. Food deleted:', result.foodId);
 
               // ==========================================
               // RELOAD FOOD LIST
@@ -183,7 +182,6 @@ export class Food implements OnInit {
   // ==========================================
   loadFoods(): void {
     this.loadingService.start();
-    console.log('LOAD FOODS:', this.pageNumber, this.pageSize);
 
     this.isLoading.set(true);
 
@@ -191,16 +189,10 @@ export class Food implements OnInit {
       .getFoods(this.pageNumber(), this.pageSize(), this.search, this.foodSource())
       .subscribe({
         next: (response) => {
-          console.log('RESPONSE:', response);
-          console.log('ITEMS:', response.items);
-          console.log('ITEM COUNT:', response.items?.length);
-          console.log('TOTAL COUNT:', response.totalCount);
 
           this.foods.set(response.items ?? []);
           this.totalCount.set(response.totalCount ?? 0);
 
-          console.log('FOODS AFTER ASSIGN:', this.foods());
-          console.log('FOODS LENGTH:', this.foods().length);
 
           this.isLoading.set(false);
           this.loadingService.stop();
@@ -309,7 +301,6 @@ export class Food implements OnInit {
 
     const selectedFoods = this.foods().filter((food) => this.selectedFoodIds.has(food.foodId));
 
-    console.log('SELECTED FOODS:', selectedFoods);
 
     if (selectedFoods.length === 0) {
       return;
@@ -317,7 +308,6 @@ export class Food implements OnInit {
 
     const foodNames = selectedFoods.map((food) => food.foodName).join(', ');
 
-    console.log('FOOD NAMES:', foodNames);
 
     // ==========================================
     // CONFIRM DELETE DIALOG
@@ -327,7 +317,8 @@ export class Food implements OnInit {
       data: {
         title: 'Delete Food',
         message: `Are you sure you want to delete ${selectedFoods.length} food(s)?\n\n${foodNames}`,
-        icon: '🗑️',
+        icon: 'delete_outline',
+        danger: true,
         confirmText: 'Delete',
         cancelText: 'Cancel',
       },
@@ -346,14 +337,12 @@ export class Food implements OnInit {
 
       const foodIds = selectedFoods.map((food) => food.foodId);
 
-      console.log('FOOD IDS:', foodIds);
 
       // ==========================================
       // DELETE FOODS
       // ==========================================
       this.foodService.deleteFood(foodIds).subscribe({
         next: (response) => {
-          console.log('DELETE RESPONSE:', response);
 
           this.selectedFood = null;
           this.selectedFoodIds.clear();

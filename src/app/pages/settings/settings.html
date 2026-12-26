@@ -1,6 +1,6 @@
-<div class="min-h-screen bg-[var(--background-color)] p-4">
+<div class="bg-[var(--background-color)] p-4 md:px-10 md:py-8">
 
-    <div class="max-w-full mx-auto">
+    <div class="max-w-5xl">
 
         <!-- ========================= -->
         <!-- SETTINGS HEADER -->
@@ -8,13 +8,9 @@
 
         <div class="mb-4">
 
-            <h1 class="text-xl font-bold" style="color: var(--primary-font-color)">
+            <h1 class="text-2xl font-extrabold" style="color: var(--primary-font-color)">
                 Settings
             </h1>
-
-            <p class="text-xs mt-0.5" style="color: var(--secondary-font-color)">
-                Customize your theme and appearance.
-            </p>
 
         </div>
 
@@ -25,15 +21,15 @@
             <!-- THEME PROFILE -->
             <!-- ========================= -->
 
-            <section class="rounded-xl border p-4 shadow-sm bg-[var(--surface-color)] border-[var(--border-color)]">
+            <section class="sheet">
 
                 <div class="mb-3">
 
-                    <h2 class="text-sm font-semibold text-[var(--secondary-font-color)]">
+                    <h2 class="text-lg font-extrabold text-[var(--primary-font-color)]">
                         Theme Profile
                     </h2>
 
-                    <p class="text-[11px] mt-0.5 text-[var(--secondary-font-color)]">
+                    <p class="text-xs mt-0.5 text-[var(--secondary-font-color)]">
                         Choose how the application should appear.
                     </p>
 
@@ -44,19 +40,19 @@
 
                     <!-- SYSTEM -->
 
-                    <label class="theme-option flex items-center gap-2 border rounded-lg p-3 cursor-pointer transition"
+                    <label for="theme-themeProfile" class="theme-option flex items-center gap-2 border rounded-lg p-3 cursor-pointer transition"
                         [class.selected]="themeForm.get('themeProfile')?.value === 'system'">
 
-                        <input type="radio" formControlName="themeProfile" value="system"
-                            class="accent-[var(--primary-color)]">
+                        <input type="radio" id="theme-themeProfile" formControlName="themeProfile" value="system"
+                            class="">
 
                         <div>
 
-                            <p class="text-xs font-semibold text-[var(--secondary-font-color)]">
+                            <p class="text-sm font-medium text-[var(--primary-font-color)]">
                                 System
                             </p>
 
-                            <p class="text-[10px] text-gray-400 mt-0.5">
+                            <p class="text-xs text-[var(--secondary-font-color)] mt-0.5">
                                 Follow your device setting.
                             </p>
 
@@ -67,19 +63,19 @@
 
                     <!-- LIGHT -->
 
-                    <label class="theme-option flex items-center gap-2 border rounded-lg p-3 cursor-pointer transition"
+                    <label for="theme-themeProfile" class="theme-option flex items-center gap-2 border rounded-lg p-3 cursor-pointer transition"
                         [class.selected]="themeForm.get('themeProfile')?.value === 'light'">
 
-                        <input type="radio" formControlName="themeProfile" value="light"
-                            class="accent-[var(--primary-color)]">
+                        <input type="radio" id="theme-themeProfile" formControlName="themeProfile" value="light"
+                            class="">
 
                         <div>
 
-                            <p class="text-xs font-semibold text-[var(--secondary-font-color)]">
+                            <p class="text-sm font-medium text-[var(--primary-font-color)]">
                                 Light Mode
                             </p>
 
-                            <p class="text-[10px] text-gray-400 mt-0.5">
+                            <p class="text-xs text-[var(--secondary-font-color)] mt-0.5">
                                 Use a bright interface.
                             </p>
 
@@ -90,19 +86,19 @@
 
                     <!-- DARK -->
 
-                    <label class="theme-option flex items-center gap-2 border rounded-lg p-3 cursor-pointer transition"
+                    <label for="theme-themeProfile" class="theme-option flex items-center gap-2 border rounded-lg p-3 cursor-pointer transition"
                         [class.selected]="themeForm.get('themeProfile')?.value === 'dark'">
 
-                        <input type="radio" formControlName="themeProfile" value="dark"
-                            class="accent-[var(--primary-color)]">
+                        <input type="radio" id="theme-themeProfile" formControlName="themeProfile" value="dark"
+                            class="">
 
                         <div>
 
-                            <p class="text-xs font-semibold text-[var(--secondary-font-color)]">
+                            <p class="text-sm font-medium text-[var(--primary-font-color)]">
                                 Dark Mode
                             </p>
 
-                            <p class="text-[10px] text-gray-400 mt-0.5">
+                            <p class="text-xs text-[var(--secondary-font-color)] mt-0.5">
                                 Use a darker interface.
                             </p>
 
@@ -119,15 +115,15 @@
             <!-- COLOR SETTINGS -->
             <!-- ========================= -->
 
-            <section class="rounded-xl border border-[var(--border-color)] p-4 shadow-sm bg-[var(--surface-color)]">
+            <section class="sheet">
 
                 <div class="mb-3">
 
-                    <h2 class="text-sm font-semibold text-[var(--secondary-font-color)]">
+                    <h2 class="text-lg font-extrabold text-[var(--primary-font-color)]">
                         Color Settings
                     </h2>
 
-                    <p class="text-[11px] text-gray-400 mt-0.5">
+                    <p class="text-xs text-[var(--secondary-font-color)] mt-0.5">
                         Choose a predefined color profile for the application.
                     </p>
 
@@ -138,19 +134,19 @@
                 <!-- BASIC -->
                 <!-- ========================= -->
 
-                <label class="theme-option flex items-center gap-2 border rounded-lg p-3 cursor-pointer transition"
+                <label for="theme-colorSetting" class="theme-option flex items-center gap-2 border rounded-lg p-3 cursor-pointer transition"
                     [class.selected]="themeForm.get('colorSetting')?.value === 'basic'">
 
-                    <input type="radio" formControlName="colorSetting" value="basic"
-                        class="accent-[var(--primary-color)]">
+                    <input type="radio" id="theme-colorSetting" formControlName="colorSetting" value="basic"
+                        class="">
 
                     <div>
 
-                        <p class="text-xs font-semibold text-[var(--secondary-font-color)]">
+                        <p class="text-sm font-medium text-[var(--primary-font-color)]">
                             Use Basic Color Settings
                         </p>
 
-                        <p class="text-[10px] text-gray-400 mt-0.5">
+                        <p class="text-xs text-[var(--secondary-font-color)] mt-0.5">
                             Choose from predefined color profiles.
                         </p>
 
@@ -169,19 +165,19 @@
 
                     <!-- HACKER GREEN -->
 
-                    <label class="theme-option flex items-center gap-2 border rounded-lg p-3 cursor-pointer transition"
+                    <label for="theme-themeBasicProfile" class="theme-option flex items-center gap-2 border rounded-lg p-3 cursor-pointer transition"
                         [class.selected]="themeForm.get('themeBasicProfile')?.value === 'hacker'">
 
-                        <input type="radio" formControlName="themeBasicProfile" value="hacker"
-                            class="accent-[var(--primary-color)]">
+                        <input type="radio" id="theme-themeBasicProfile" formControlName="themeBasicProfile" value="hacker"
+                            class="">
 
                         <div class="flex-1">
 
-                            <p class="text-xs font-medium text-[var(--secondary-font-color)]">
+                            <p class="text-sm font-medium text-[var(--primary-font-color)]">
                                 Hacker (Green)
                             </p>
 
-                            <p class="text-[10px] text-gray-400 mt-0.5">
+                            <p class="text-xs text-[var(--secondary-font-color)] mt-0.5">
                                 Default green theme.
                             </p>
 
@@ -202,19 +198,19 @@
 
                     <!-- CANDY PINK -->
 
-                    <label class="theme-option flex items-center gap-2 border rounded-lg p-3 cursor-pointer transition"
+                    <label for="theme-themeBasicProfile" class="theme-option flex items-center gap-2 border rounded-lg p-3 cursor-pointer transition"
                         [class.selected]="themeForm.get('themeBasicProfile')?.value === 'candy'">
 
-                        <input type="radio" formControlName="themeBasicProfile" value="candy"
-                            class="accent-[var(--primary-color)]">
+                        <input type="radio" id="theme-themeBasicProfile" formControlName="themeBasicProfile" value="candy"
+                            class="">
 
                         <div class="flex-1">
 
-                            <p class="text-xs font-medium text-[var(--secondary-font-color)]">
+                            <p class="text-sm font-medium text-[var(--primary-font-color)]">
                                 Candy (Pink)
                             </p>
 
-                            <p class="text-[10px] text-gray-400 mt-0.5">
+                            <p class="text-xs text-[var(--secondary-font-color)] mt-0.5">
                                 Soft pink and purple theme.
                             </p>
 
@@ -241,19 +237,19 @@
                 <!-- ADVANCED -->
                 <!-- ========================= -->
 
-                <label class="theme-option flex items-center gap-2 border rounded-lg p-3 cursor-pointer transition mt-2"
+                <label for="theme-colorSetting" class="theme-option flex items-center gap-2 border rounded-lg p-3 cursor-pointer transition mt-2"
                     [class.selected]="themeForm.get('colorSetting')?.value === 'advanced'">
 
-                    <input type="radio" formControlName="colorSetting" value="advanced"
-                        class="accent-[var(--primary-color)]">
+                    <input type="radio" id="theme-colorSetting" formControlName="colorSetting" value="advanced"
+                        class="">
 
                     <div>
 
-                        <p class="text-xs font-semibold text-[var(--secondary-font-color)]">
+                        <p class="text-sm font-medium text-[var(--primary-font-color)]">
                             Use Advanced Color Settings
                         </p>
 
-                        <p class="text-[10px] text-gray-400 mt-0.5">
+                        <p class="text-xs text-[var(--secondary-font-color)] mt-0.5">
                             Customize your own colors.
                         </p>
 
@@ -271,19 +267,19 @@
 
                     <!-- PRIMARY COLOR -->
 
-                    <div class="border rounded-lg p-3">
+                    <div class="border border-[var(--border-color)] rounded-lg p-3">
 
-                        <label class="block text-[11px] font-medium text-[var(--secondary-font-color)] mb-1.5">
+                        <label for="theme-primaryColor" class="block text-xs font-medium text-[var(--primary-font-color)] mb-1">
                             Primary Color
                         </label>
 
                         <div class="flex items-center gap-2">
 
-                            <input type="color" formControlName="primaryColor"
-                                class="w-8 h-8 p-1 border border-gray-200 rounded-md cursor-pointer">
+                            <input type="color" id="theme-primaryColor" formControlName="primaryColor"
+                                class="w-8 h-8 p-1 border border-[var(--border-color)] rounded-md cursor-pointer">
 
                             <input type="text" formControlName="primaryColor" maxlength="7" readonly
-                                class="flex-1 min-w-0 px-2.5 py-1.5 text-xs rounded-md border border-gray-200 bg-gray-100 text-gray-500 cursor-not-allowed">
+                                class="flex-1 min-w-0 px-2.5 py-2 text-xs rounded-md border border-[var(--border-color)] bg-[var(--background-color)] text-[var(--secondary-font-color)] cursor-not-allowed">
 
                         </div>
 
@@ -292,19 +288,19 @@
 
                     <!-- SECONDARY COLOR -->
 
-                    <div class="border rounded-lg p-3">
+                    <div class="border border-[var(--border-color)] rounded-lg p-3">
 
-                        <label class="block text-[11px] font-medium text-[var(--secondary-font-color)] mb-1.5">
+                        <label for="theme-secondaryColor" class="block text-xs font-medium text-[var(--primary-font-color)] mb-1">
                             Secondary Color
                         </label>
 
                         <div class="flex items-center gap-2">
 
-                            <input type="color" formControlName="secondaryColor"
-                                class="w-8 h-8 p-1 border border-gray-200 rounded-md cursor-pointer">
+                            <input type="color" id="theme-secondaryColor" formControlName="secondaryColor"
+                                class="w-8 h-8 p-1 border border-[var(--border-color)] rounded-md cursor-pointer">
 
                             <input type="text" formControlName="secondaryColor" maxlength="7" readonly
-                                class="flex-1 min-w-0 px-2.5 py-1.5 text-xs rounded-md border border-gray-200 bg-gray-100 text-gray-500 cursor-not-allowed">
+                                class="flex-1 min-w-0 px-2.5 py-2 text-xs rounded-md border border-[var(--border-color)] bg-[var(--background-color)] text-[var(--secondary-font-color)] cursor-not-allowed">
 
                         </div>
 
@@ -313,19 +309,19 @@
 
                     <!-- PRIMARY FONT COLOR -->
 
-                    <div class="border rounded-lg p-3">
+                    <div class="border border-[var(--border-color)] rounded-lg p-3">
 
-                        <label class="block text-[11px] font-medium text-[var(--secondary-font-color)] mb-1.5">
+                        <label for="theme-primaryFontColor" class="block text-xs font-medium text-[var(--primary-font-color)] mb-1">
                             Primary Font Color
                         </label>
 
                         <div class="flex items-center gap-2">
 
-                            <input type="color" formControlName="primaryFontColor"
-                                class="w-8 h-8 p-1 border border-gray-200 rounded-md cursor-pointer">
+                            <input type="color" id="theme-primaryFontColor" formControlName="primaryFontColor"
+                                class="w-8 h-8 p-1 border border-[var(--border-color)] rounded-md cursor-pointer">
 
                             <input type="text" formControlName="primaryFontColor" maxlength="7"
-                                class="flex-1 min-w-0 px-2.5 py-1.5 text-xs rounded-md border border-gray-200 bg-gray-100 text-gray-500 cursor-not-allowed">
+                                class="flex-1 min-w-0 px-2.5 py-2 text-xs rounded-md border border-[var(--border-color)] bg-[var(--background-color)] text-[var(--secondary-font-color)] cursor-not-allowed">
 
                         </div>
 
@@ -334,19 +330,19 @@
 
                     <!-- SECONDARY FONT COLOR -->
 
-                    <div class="border rounded-lg p-3">
+                    <div class="border border-[var(--border-color)] rounded-lg p-3">
 
-                        <label class="block text-[11px] font-medium text-[var(--secondary-font-color)] mb-1.5">
+                        <label for="theme-secondaryFontColor" class="block text-xs font-medium text-[var(--primary-font-color)] mb-1">
                             Secondary Font Color
                         </label>
 
                         <div class="flex items-center gap-2">
 
-                            <input type="color" formControlName="secondaryFontColor"
-                                class="w-8 h-8 p-1 border border-gray-200 rounded-md cursor-pointer">
+                            <input type="color" id="theme-secondaryFontColor" formControlName="secondaryFontColor"
+                                class="w-8 h-8 p-1 border border-[var(--border-color)] rounded-md cursor-pointer">
 
                             <input type="text" formControlName="secondaryFontColor" maxlength="7" readonly
-                                class="flex-1 min-w-0 px-2.5 py-1.5 text-xs rounded-md border border-gray-200 bg-gray-100 text-gray-500 cursor-not-allowed">
+                                class="flex-1 min-w-0 px-2.5 py-2 text-xs rounded-md border border-[var(--border-color)] bg-[var(--background-color)] text-[var(--secondary-font-color)] cursor-not-allowed">
 
                         </div>
 
@@ -355,19 +351,19 @@
 
                     <!-- ACCENT COLOR -->
 
-                    <div class="border rounded-lg p-3 md:col-span-2">
+                    <div class="border border-[var(--border-color)] rounded-lg p-3 md:col-span-2">
 
-                        <label class="block text-[11px] font-medium text-[var(--secondary-font-color)] mb-1.5">
+                        <label for="theme-accentColor" class="block text-xs font-medium text-[var(--primary-font-color)] mb-1">
                             Accent Color
                         </label>
 
                         <div class="flex items-center gap-2">
 
-                            <input type="color" formControlName="accentColor"
-                                class="w-8 h-8 p-1 border border-gray-200 rounded-md cursor-pointer">
+                            <input type="color" id="theme-accentColor" formControlName="accentColor"
+                                class="w-8 h-8 p-1 border border-[var(--border-color)] rounded-md cursor-pointer">
 
                             <input type="text" formControlName="accentColor" maxlength="7"
-                                class="flex-1 min-w-0 px-2.5 py-1.5 text-xs rounded-md border border-gray-200 bg-gray-100 text-gray-500 cursor-not-allowed">
+                                class="flex-1 min-w-0 px-2.5 py-2 text-xs rounded-md border border-[var(--border-color)] bg-[var(--background-color)] text-[var(--secondary-font-color)] cursor-not-allowed">
 
                         </div>
 
@@ -386,18 +382,15 @@
             <!-- CHANGE PASSWORD -->
             <!-- ========================= -->
 
-            <section class="rounded-xl border p-4 shadow-sm" style="
-        background-color: var(--surface-color);
-        border-color: var(--border-color);
-    ">
+            <section class="sheet">
 
                 <div class="mb-3">
 
-                    <h2 class="text-sm font-semibold" style="color: var(--secondary-font-color)">
+                    <h2 class="text-lg font-extrabold text-[var(--primary-font-color)]">
                         Change Password
                     </h2>
 
-                    <p class="text-[11px] mt-0.5" style="color: var(--secondary-font-color)">
+                    <p class="text-xs mt-0.5" style="color: var(--secondary-font-color)">
                         Update your account password.
                     </p>
 
@@ -409,24 +402,21 @@
 
                     <!-- CURRENT PASSWORD -->
                     <div>
-                        <label class="mb-1 block text-xs font-medium" style="color: var(--secondary-font-color)">
+                        <label for="currentPassword" class="mb-1 block text-xs font-medium text-[var(--primary-font-color)] mb-1">
                             Current Password
                         </label>
 
                         <div class="relative">
 
-                            <input id="currentPassword" [type]="hideCurrentPassword() ? 'password' : 'text'"
+                            <input id="currentPassword" autocomplete="current-password" [type]="hideCurrentPassword() ? 'password' : 'text'"
                                 (input)="currentPasswordError.set('')" formControlName="currentPassword"
-                                placeholder="Current password" class="w-full px-3 py-1.5 pr-10 rounded-lg
+                                placeholder="Current password" class="w-full px-3 py-2 pr-10 rounded-lg
                        bg-[var(--surface-color)]
                        text-[var(--primary-font-color)]
                        border border-[var(--border-color)]
-                       placeholder:text-[var(--secondary-font-color)]
-                       focus:outline-none focus:ring-1
-                       focus:ring-[var(--primary-color)]
-                       focus:border-[var(--primary-color)]" />
+                       placeholder:text-[var(--secondary-font-color)]" />
 
-                            <button type="button" class="absolute right-2.5 top-1/2 -translate-y-1/2
+                            <button type="button" class="absolute inset-y-0 right-0 flex w-10 cursor-pointer items-center justify-center rounded-lg
                        text-[var(--secondary-font-color)]
                        hover:text-[var(--primary-color)]" (click)="clickCurrentPasswordEvent($event)"
                                 [attr.aria-label]="hideCurrentPassword() ? 'Show password' : 'Hide password'"
@@ -441,7 +431,7 @@
                         </div>
                     </div>
                     @if (currentPasswordError()) {
-                    <p class="text-xs text-red-500">
+                    <p class="text-xs text-[var(--danger-color)]">
                         {{ currentPasswordError() }}
                     </p>
                     }
@@ -449,23 +439,20 @@
 
                     <!-- NEW PASSWORD -->
                     <div>
-                        <label class="mb-1 block text-xs font-medium" style="color: var(--secondary-font-color)">
+                        <label for="newPassword" class="mb-1 block text-xs font-medium text-[var(--primary-font-color)] mb-1">
                             New Password
                         </label>
 
                         <div class="relative">
 
-                            <input id="newPassword" [type]="hideNewPassword() ? 'password' : 'text'"
-                                formControlName="newPassword" placeholder="New password" class="w-full px-3 py-1.5 pr-10 rounded-lg
+                            <input id="newPassword" autocomplete="new-password" [type]="hideNewPassword() ? 'password' : 'text'"
+                                formControlName="newPassword" aria-describedby="newPasswordHint" placeholder="New password" class="w-full px-3 py-2 pr-10 rounded-lg
                        bg-[var(--surface-color)]
                        text-[var(--primary-font-color)]
                        border border-[var(--border-color)]
-                       placeholder:text-[var(--secondary-font-color)]
-                       focus:outline-none focus:ring-1
-                       focus:ring-[var(--primary-color)]
-                       focus:border-[var(--primary-color)]" />
+                       placeholder:text-[var(--secondary-font-color)]" />
 
-                            <button type="button" class="absolute right-2.5 top-1/2 -translate-y-1/2
+                            <button type="button" class="absolute inset-y-0 right-0 flex w-10 cursor-pointer items-center justify-center rounded-lg
                        text-[var(--secondary-font-color)]
                        hover:text-[var(--primary-color)]" (click)="clickNewPasswordEvent($event)"
                                 [attr.aria-label]="hideNewPassword() ? 'Show password' : 'Hide password'"
@@ -478,28 +465,26 @@
                             </button>
 
                         </div>
+                        <p id="newPasswordHint" class="mt-1 text-xs text-[var(--secondary-font-color)]">Use at least 8 characters.</p>
                     </div>
 
 
                     <!-- CONFIRM PASSWORD -->
                     <div>
-                        <label class="mb-1 block text-xs font-medium" style="color: var(--secondary-font-color)">
+                        <label for="confirmPassword" class="mb-1 block text-xs font-medium text-[var(--primary-font-color)] mb-1">
                             Confirm New Password
                         </label>
 
                         <div class="relative">
 
-                            <input id="confirmPassword" [type]="hideConfirmPassword() ? 'password' : 'text'"
-                                formControlName="confirmPassword" placeholder="Confirm new password" class="w-full px-3 py-1.5 pr-10 rounded-lg
+                            <input id="confirmPassword" autocomplete="new-password" [type]="hideConfirmPassword() ? 'password' : 'text'"
+                                formControlName="confirmPassword" placeholder="Confirm new password" class="w-full px-3 py-2 pr-10 rounded-lg
                        bg-[var(--surface-color)]
                        text-[var(--primary-font-color)]
                        border border-[var(--border-color)]
-                       placeholder:text-[var(--secondary-font-color)]
-                       focus:outline-none focus:ring-1
-                       focus:ring-[var(--primary-color)]
-                       focus:border-[var(--primary-color)]" />
+                       placeholder:text-[var(--secondary-font-color)]" />
 
-                            <button type="button" class="absolute right-2.5 top-1/2 -translate-y-1/2
+                            <button type="button" class="absolute inset-y-0 right-0 flex w-10 cursor-pointer items-center justify-center rounded-lg
                        text-[var(--secondary-font-color)]
                        hover:text-[var(--primary-color)]" (click)="clickConfirmPasswordEvent($event)"
                                 [attr.aria-label]="hideConfirmPassword() ? 'Show password' : 'Hide password'"
@@ -517,7 +502,7 @@
                         passwordForm.hasError('passwordMismatch') &&
                         passwordForm.get('confirmPassword')?.touched
                         ) {
-                        <p class="mt-1 text-[10px]" style="color: #ef4444">
+                        <p class="mt-1 text-xs text-[var(--danger-color)]">
                             Passwords do not match.
                         </p>
                         }
@@ -528,7 +513,7 @@
                     <div class="pt-1">
 
                         <button type="submit" [disabled]="passwordForm.invalid || isChangingPassword"
-                            class="rounded-lg px-3 py-1.5 text-xs font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-50"
+                            class="rounded-lg cursor-pointer px-4 py-2 text-sm font-semibold text-[var(--on-primary-color)] transition disabled:cursor-not-allowed disabled:opacity-50"
                             style="background-color: var(--primary-color)">
 
                             @if (isChangingPassword) {
@@ -548,6 +533,8 @@
 
 
         </form>
+
+        <p class="text-xs text-[var(--secondary-font-color)]">FitNance {{ version }}</p>
 
     </div>
 

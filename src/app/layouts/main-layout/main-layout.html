@@ -1,42 +1,22 @@
 @if (loadingService.isLoading()) {
-<div class="fixed top-0 left-0 w-full z-50">
-  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
-</div>
+  <div class="fixed top-0 left-0 z-50 w-full">
+    <mat-progress-bar mode="indeterminate" aria-label="Loading"></mat-progress-bar>
+  </div>
 }
 
+<button
+  type="button"
+  class="sr-only z-50 rounded-lg bg-[var(--surface-color)] px-4 py-2 text-sm font-medium text-[var(--primary-font-color)] focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+  (click)="main.focus()"
+>
+  Skip to main content
+</button>
 
-<div class="flex h-dvh overflow-hidden bg-[var(--background-color)]">
+<div class="flex h-dvh flex-col overflow-hidden bg-[var(--background-color)] md:flex-row">
+  <app-sidebar class="shrink-0 md:h-full"></app-sidebar>
 
-  <!-- ========================================= -->
-  <!-- SIDEBAR -->
-  <!-- ========================================= -->
-
-  <app-sidebar class="h-full shrink-0"></app-sidebar>
-
-
-  <!-- ========================================= -->
-  <!-- MAIN CONTENT -->
-  <!-- ========================================= -->
-
-  <main class="h-full flex-1 min-w-0 overflow-y-auto">
-
-    <!--
-            Dito ilalagay ng Angular ang
-            current page.
-
-            Example:
-
-            /dashboard
-                ↓
-            Dashboard component
-
-            /profile
-                ↓
-            Profile component
-        -->
-
+  <!-- Dito ilalagay ng Angular ang current page. -->
+  <main #main tabindex="-1" class="min-h-0 min-w-0 flex-1 overflow-y-auto">
     <router-outlet></router-outlet>
-
   </main>
-
 </div>

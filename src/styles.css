@@ -2,30 +2,136 @@
 
 @import 'tailwindcss';
 
+/* Square, printed look: FitNance pages are laid out like a nutrition label and a passbook */
+@theme {
+  --font-sans: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  --radius-xl: 3px;
+  --radius-2xl: 3px;
+}
+
+/* ==========================================
+   THEME
+   The user's saved colors replace these values at runtime (services/theme).
+   ========================================== */
+
 :root {
   --primary-color: #10b981;
   --secondary-color: #059669;
+  --accent-color: #84cc16;
 
   --primary-font-color: #000000;
   --secondary-font-color: #6b7280;
 
-  --accent-color: #84cc16;
+  /* Text on a primary or secondary background */
+  --on-primary-color: #111827;
+  --on-secondary-color: #111827;
 
-  --background-color: #f3f4f6;
+  --background-color: #f7f7f4;
   --surface-color: #ffffff;
-  --border-color: #e5e7eb;
+  --border-color: #d6d6cf;
+  --input-border-color: #858d99;
+  --danger-color: #b91c1c;
+  --success-color: #047857;
+
+  /* The brand color, shifted toward the font color until it is readable as text and icons */
+  --link-color: #047854;
+  --hover-color: color-mix(in srgb, var(--primary-font-color) 6%, transparent);
+  /* Heavy rules that divide a page into parts */
+  --rule-color: var(--primary-font-color);
 }
 
 .dark {
-  --background-color: #111827;
-  --surface-color: #1f2937;
-  --border-color: #374151;
+  --background-color: #161816;
+  --surface-color: #1f221f;
+  --border-color: #3b403b;
+  --input-border-color: #7b8494;
+  --danger-color: #fca5a5;
+  --success-color: #6ee7b7;
+}
+
+/* ==========================================
+   ANGULAR MATERIAL
+   Material reads its own tokens, so point them at the FitNance theme.
+   ========================================== */
+
+html {
+  --mat-sys-primary: var(--primary-color);
+  --mat-sys-on-primary: var(--on-primary-color);
+  --mat-sys-surface: var(--surface-color);
+  --mat-sys-surface-container: var(--surface-color);
+  --mat-sys-surface-container-low: var(--surface-color);
+  --mat-sys-surface-container-high: var(--surface-color);
+  --mat-sys-on-surface: var(--primary-font-color);
+  --mat-sys-on-surface-variant: var(--secondary-font-color);
+  --mat-sys-outline: var(--input-border-color);
+  --mat-sys-outline-variant: var(--border-color);
+  --mat-sys-corner-full: 3px;
+  --mat-sys-corner-extra-large: 4px;
+  --mat-sys-corner-extra-small: 3px;
+}
+
+/* Native controls such as date pickers, checkboxes and scrollbars */
+.dark body {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--background-color);
+  color: var(--primary-font-color);
 }
 
 .mat-mdc-dialog-container .mdc-dialog__surface {
   background-color: var(--surface-color) !important;
   color: var(--primary-font-color) !important;
+  border: 1px solid var(--border-color);
 }
+
+.mat-mdc-paginator {
+  background-color: var(--surface-color) !important;
+  color: var(--primary-font-color) !important;
+}
+
+/* Main action */
+.mat-mdc-raised-button.mat-mdc-button-base,
+.mat-mdc-unelevated-button.mat-mdc-button-base {
+  background-color: var(--primary-color) !important;
+  box-shadow: none !important;
+}
+
+.mat-mdc-raised-button.mat-mdc-button-base .mdc-button__label,
+.mat-mdc-raised-button.mat-mdc-button-base .mat-icon,
+.mat-mdc-unelevated-button.mat-mdc-button-base .mdc-button__label {
+  color: var(--on-primary-color) !important;
+}
+
+.mat-mdc-unelevated-button.mat-mdc-button-base.danger-button {
+  background-color: #b91c1c !important;
+}
+
+.mat-mdc-unelevated-button.mat-mdc-button-base.danger-button .mdc-button__label {
+  color: #ffffff !important;
+}
+
+/* Secondary action */
+.mat-mdc-button:not(.mat-mdc-snack-bar-action) .mdc-button__label,
+.mat-mdc-button:not(.mat-mdc-snack-bar-action) .mat-icon,
+.mat-mdc-icon-button:not(.danger-icon) .mat-icon {
+  color: var(--link-color) !important;
+}
+
+.mat-mdc-icon-button.danger-icon .mat-icon {
+  color: var(--danger-color) !important;
+}
+
+.mat-mdc-button-base:disabled {
+  opacity: 0.45;
+}
+
+/* ==========================================
+   TABLES
+   ========================================== */
 
 table th,
 table td {
@@ -33,77 +139,95 @@ table td {
   word-break: keep-all;
 }
 
-/* ==========================================
-   PAGINATOR THEME
-   ========================================== */
-
-.mat-mdc-paginator {
-  background-color: var(--surface-color) !important;
-  color: var(--primary-font-color) !important;
-  border-top: 1px solid var(--border-color);
+.table-head {
+  background-color: var(--surface-color);
+  color: var(--primary-font-color);
 }
 
-.mat-mdc-paginator .mat-mdc-paginator-page-size-label,
-.mat-mdc-paginator .mat-mdc-paginator-range-label {
-  color: var(--secondary-font-color) !important;
+thead.table-head th {
+  border-bottom: 2px solid var(--rule-color);
+  font-weight: 700;
 }
 
-.mat-mdc-paginator .mat-mdc-select-value-text {
-  color: var(--primary-font-color) !important;
-}
-
-.mat-mdc-paginator .mat-mdc-select-arrow {
-  color: var(--secondary-font-color) !important;
-}
-
-.mat-mdc-paginator .mat-mdc-text-field-wrapper {
-  background-color: var(--surface-color) !important;
-}
-
-.mat-mdc-paginator .mdc-notched-outline__leading,
-.mat-mdc-paginator .mdc-notched-outline__notch,
-.mat-mdc-paginator .mdc-notched-outline__trailing {
-  border-color: var(--border-color) !important;
-}
-
-.mat-mdc-paginator button {
-  color: var(--primary-font-color) !important;
-}
-
-.mat-mdc-paginator button.mat-mdc-button-disabled {
-  color: var(--secondary-font-color) !important;
-  opacity: 0.5;
-}
-
-.mat-mdc-paginator .mat-mdc-paginator-icon {
-  fill: var(--accent-color) !important;
-}
-
-.mat-mdc-paginator .mat-mdc-button-disabled .mat-mdc-paginator-icon {
-  opacity: 0.4;
+/* A part of a page: a heavy rule, a heading and its content */
+.sheet {
+  border-top: 4px solid var(--rule-color);
+  padding: 0.75rem 0 1.5rem;
 }
 
 /* ==========================================
-/* Angular Material buttons */
-/* Icon buttons 
+   FORM CONTROLS
    ========================================== */
-.mat-mdc-icon-button mat-icon {
-  color: var(--primary-color) !important;
+
+input:not([type='radio'], [type='checkbox'], .mat-mdc-input-element),
+select,
+textarea {
+  border-color: var(--input-border-color);
 }
 
-.mat-mdc-raised-button {
-  --mdc-filled-button-container-color: var(--primary-color) !important;
-  --mdc-filled-button-label-text-color: var(--primary-font-color) !important;
+input:not([type='radio'], [type='checkbox']):focus,
+select:focus,
+textarea:focus {
+  border-color: var(--link-color);
+  outline: 2px solid var(--link-color);
+  outline-offset: -1px;
 }
 
-.mat-mdc-raised-button mat-icon {
-  color: var(--primary-font-color) !important;
+input[aria-invalid='true'],
+input.ng-invalid.ng-touched,
+select.ng-invalid.ng-touched {
+  border-color: var(--danger-color);
 }
 
-.mdc-button__label {
-  color: var(--primary-font-color) !important;
+input[type='radio'],
+input[type='checkbox'] {
+  accent-color: var(--link-color);
 }
 
-.mdc-button.mat-mdc-button-base {
-  background: var(--primary-color) !important;
+/* Selectable card around a radio button, used in Settings and Profile Setup */
+.theme-option {
+  background-color: var(--surface-color);
+  border-color: var(--border-color);
+}
+
+.theme-option:hover {
+  border-color: var(--link-color);
+}
+
+.theme-option.selected {
+  border-color: var(--link-color);
+  background-color: color-mix(in srgb, var(--primary-color) 6%, var(--surface-color));
+}
+
+/* iOS zooms the page when a focused field has text smaller than 16px */
+@media (pointer: coarse) {
+  input:not([type='radio'], [type='checkbox']),
+  select,
+  textarea {
+    font-size: 1rem;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+   ========================================== */
+
+:is(a, button, summary, [tabindex]):focus-visible,
+input:is([type='radio'], [type='checkbox']):focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

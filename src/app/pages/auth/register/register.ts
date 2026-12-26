@@ -23,6 +23,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 export class Register {
   registerForm: FormGroup;
   errorMessage = signal('');
+  showPassword = signal(false);
   isLoading: boolean = false;
 
   constructor(
@@ -68,23 +69,21 @@ export class Register {
       return;
     }
 
-    console.log(this.registerForm.value);
 
     const request: RegisterRequest = this.registerForm.value;
 
     this.isLoading = true;
 
-    console.log('Register Request:', request);
 
     this.registerService.register(request).subscribe({
       next: (response) => {
         this.isLoading = false;
-        console.log('Registration successful!');
-        console.log('Username:', response.username);
-        console.log('Is Profile Complete:', response.isProfileComplete);
 
         // Save JWT
         this.authService.setToken(response.token);
+
+        // Theme and profile are loaded by username
+        this.authService.setUsername(response.username);
 
         // Redirect based on profile status
         if (response.isProfileComplete) {
@@ -95,9 +94,6 @@ export class Register {
       },
       error: (error) => {
         this.isLoading = false;
-        console.log('Registration failed:', error);
-        console.log('HTTP Status:', error.status);
-        console.log('Error Body:', error.error);
 
         this.errorMessage.set(
           typeof error.error === 'string' ? error.error : 'Registration failed. Please try again.',

@@ -1,8 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { FoodService } from '../../../services/food/food.service';
 import { MealPlanService } from '../../../services/meal-plan/meal-plan.service';
+import { MealTypesService } from '../../../services/setup/meal-types.service';
 import { MealPlanDialog } from './meal-plan-dialog';
 
 describe('MealPlanDialog', () => {
@@ -18,9 +19,16 @@ describe('MealPlanDialog', () => {
   );
   const save = vi.fn(() => of(undefined));
   const close = vi.fn();
+  const getMealTypes = vi.fn();
 
   beforeEach(async () => {
     vi.clearAllMocks();
+    getMealTypes.mockReturnValue(
+      of([
+        { mealTypeId: 'MT002', mealTypeName: 'Morning Snack', sortOrder: 2 },
+        { mealTypeId: 'MT003', mealTypeName: 'Lunch', sortOrder: 3 },
+      ]),
+    );
     await TestBed.configureTestingModule({
       imports: [MealPlanDialog],
       providers: [
@@ -28,6 +36,7 @@ describe('MealPlanDialog', () => {
         { provide: MatDialogRef, useValue: { close } },
         { provide: FoodService, useValue: { getFoods } },
         { provide: MealPlanService, useValue: { save } },
+        { provide: MealTypesService, useValue: { getMealTypes } },
       ],
     }).compileComponents();
     fixture = TestBed.createComponent(MealPlanDialog);
@@ -39,6 +48,19 @@ describe('MealPlanDialog', () => {
     root.querySelector<HTMLButtonElement>(`button[aria-label="${label}"]`)!.click();
     fixture.detectChanges();
   }
+
+  it('suggests the meal types from Setup', () => {
+    expect(fixture.componentInstance.mealTypes()).toEqual(['Morning Snack', 'Lunch']);
+    click('Add Rice');
+    expect(fixture.componentInstance.details.at(0).controls.mealType.value).toBe('Morning Snack');
+  });
+
+  it('keeps the default meal types when Setup cannot load', () => {
+    getMealTypes.mockReturnValue(throwError(() => new Error('offline')));
+    const dialog = TestBed.createComponent(MealPlanDialog);
+    dialog.detectChanges();
+    expect(dialog.componentInstance.mealTypes()).toContain('Breakfast');
+  });
 
   it('adds a selected food and preserves serving details when changing it', () => {
     const dialog = fixture.componentInstance;

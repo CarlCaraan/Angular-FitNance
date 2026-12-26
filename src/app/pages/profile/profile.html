@@ -1,16 +1,12 @@
-<div class="min-h-screen p-4 bg-[var(--background-color)] text-[var(--primary-font-color)]">
+<div class="p-4 md:px-10 md:py-8 bg-[var(--background-color)] text-[var(--primary-font-color)]">
 
-    <div class="max-w-full mx-auto">
+    <div class="max-w-5xl">
 
         <!-- Header -->
         <div class="mb-4">
-            <h1 class="text-xl font-bold">
+            <h1 class="text-2xl font-extrabold">
                 My Profile
             </h1>
-
-            <p class="text-xs text-[var(--secondary-font-color)]">
-                View and manage your profile information.
-            </p>
         </div>
 
         <form [formGroup]="profileForm" (ngSubmit)="saveProfile()" class="space-y-4">
@@ -19,11 +15,9 @@
             <!-- USER INFORMATION -->
             <!-- ========================= -->
 
-            <div class="rounded-xl p-4
-                       bg-[var(--surface-color)]
-                       border border-[var(--border-color)]">
+            <div class="sheet">
 
-                <h2 class="text-sm font-semibold mb-3">
+                <h2 class="text-lg font-extrabold mb-3">
                     User Information
                 </h2>
 
@@ -31,81 +25,77 @@
 
                     <!-- Username - NOT EDITABLE -->
                     <div>
-                        <label class="block mb-1 text-xs font-medium">
+                        <label for="profile-userProfileId" class="block mb-1 text-xs font-medium">
                             Username
                         </label>
 
-                        <input type="text" formControlName="userProfileId" class="w-full px-3 py-1.5 rounded-lg text-sm
+                        <input type="text" id="profile-userProfileId" formControlName="userProfileId" class="w-full px-3 py-2 rounded-lg text-sm
                                    bg-[var(--background-color)]
                                    text-[var(--secondary-font-color)]
                                    border border-[var(--border-color)]
-                                   opacity-70
+                                   
                                    cursor-not-allowed" />
                     </div>
 
                     <!-- Birthdate - NOT EDITABLE -->
                     <div>
-                        <label class="block mb-1 text-xs font-medium">
+                        <label for="profile-birthdate" class="block mb-1 text-xs font-medium">
                             Birthdate
                         </label>
 
-                        <input type="date" formControlName="birthdate" class="w-full px-3 py-1.5 rounded-lg text-sm
+                        <input type="date" id="profile-birthdate" formControlName="birthdate" class="w-full px-3 py-2 rounded-lg text-sm
                                    bg-[var(--background-color)]
                                    text-[var(--secondary-font-color)]
                                    border border-[var(--border-color)]
-                                   opacity-70
+                                   
                                    cursor-not-allowed" />
                     </div>
 
                     <!-- Age - NOT EDITABLE -->
                     <div>
-                        <label class="block mb-1 text-xs font-medium">
+                        <label for="profile-age" class="block mb-1 text-xs font-medium">
                             Age
                         </label>
 
-                        <input type="number" formControlName="age" class="w-full px-3 py-1.5 rounded-lg text-sm
+                        <input type="number" id="profile-age" formControlName="age" class="w-full px-3 py-2 rounded-lg text-sm
                                    bg-[var(--background-color)]
                                    text-[var(--secondary-font-color)]
                                    border border-[var(--border-color)]
-                                   opacity-70
+                                   
                                    cursor-not-allowed" />
                     </div>
 
                     <!-- Gender - NOT EDITABLE -->
                     <div>
-                        <label class="block mb-1 text-xs font-medium">
+                        <label for="profile-gender" class="block mb-1 text-xs font-medium">
                             Gender
                         </label>
 
-                        <input type="text" formControlName="gender" class="w-full px-3 py-1.5 rounded-lg text-sm
+                        <input type="text" id="profile-gender" formControlName="gender" class="w-full px-3 py-2 rounded-lg text-sm
                                    bg-[var(--background-color)]
                                    text-[var(--secondary-font-color)]
                                    border border-[var(--border-color)]
-                                   opacity-70
+                                   
                                    cursor-not-allowed" />
                     </div>
 
                     <!-- First Name - EDITABLE -->
                     <div>
-                        <label class="block mb-1 text-xs font-medium">
+                        <label for="profile-firstName" class="block mb-1 text-xs font-medium">
                             First Name
                         </label>
 
-                        <input type="text" formControlName="firstName" class="w-full px-3 py-1.5 rounded-lg text-sm
+                        <input type="text" id="profile-firstName" formControlName="firstName" class="w-full px-3 py-2 rounded-lg text-sm
                                    bg-[var(--surface-color)]
                                    text-[var(--primary-font-color)]
                                    border border-[var(--border-color)]
-                                   placeholder:text-[var(--secondary-font-color)]
-                                   focus:outline-none
-                                   focus:ring-1
-                                   focus:ring-[var(--primary-color)]
-                                   focus:border-[var(--primary-color)]" />
+                                   placeholder:text-[var(--secondary-font-color)]" />
 
                         @if (
                         profileForm.get('firstName')?.invalid &&
                         profileForm.get('firstName')?.touched
                         ) {
-                        <p class="mt-1 text-xs text-red-500">
+                        <p class="mt-1 text-xs text-[var(--danger-color)]">
                             First name is required.
                         </p>
                         }
@@ -114,42 +104,34 @@
 
                     <!-- Middle Name - EDITABLE -->
                     <div>
-                        <label class="block mb-1 text-xs font-medium">
+                        <label for="profile-middleName" class="block mb-1 text-xs font-medium">
                             Middle Name
                         </label>
 
-                        <input type="text" formControlName="middleName" class="w-full px-3 py-1.5 rounded-lg text-sm
+                        <input type="text" id="profile-middleName" formControlName="middleName" class="w-full px-3 py-2 rounded-lg text-sm
                                    bg-[var(--surface-color)]
                                    text-[var(--primary-font-color)]
                                    border border-[var(--border-color)]
-                                   placeholder:text-[var(--secondary-font-color)]
-                                   focus:outline-none
-                                   focus:ring-1
-                                   focus:ring-[var(--primary-color)]
-                                   focus:border-[var(--primary-color)]" />
+                                   placeholder:text-[var(--secondary-font-color)]" />
                     </div>
 
                     <!-- Last Name - EDITABLE -->
                     <div>
-                        <label class="block mb-1 text-xs font-medium">
+                        <label for="profile-lastName" class="block mb-1 text-xs font-medium">
                             Last Name
                         </label>
 
-                        <input type="text" formControlName="lastName" class="w-full px-3 py-1.5 rounded-lg text-sm
+                        <input type="text" id="profile-lastName" formControlName="lastName" class="w-full px-3 py-2 rounded-lg text-sm
                                    bg-[var(--surface-color)]
                                    text-[var(--primary-font-color)]
                                    border border-[var(--border-color)]
-                                   placeholder:text-[var(--secondary-font-color)]
-                                   focus:outline-none
-                                   focus:ring-1
-                                   focus:ring-[var(--primary-color)]
-                                   focus:border-[var(--primary-color)]" />
+                                   placeholder:text-[var(--secondary-font-color)]" />
 
                         @if (
                         profileForm.get('lastName')?.invalid &&
                         profileForm.get('lastName')?.touched
                         ) {
-                        <p class="mt-1 text-xs text-red-500">
+                        <p class="mt-1 text-xs text-[var(--danger-color)]">
                             Last name is required.
                         </p>
                         }
@@ -164,11 +146,9 @@
             <!-- BODY INFORMATION -->
             <!-- ========================= -->
 
-            <div class="rounded-xl p-4
-                       bg-[var(--surface-color)]
-                       border border-[var(--border-color)]">
+            <div class="sheet">
 
-                <h2 class="text-sm font-semibold mb-3">
+                <h2 class="text-lg font-extrabold mb-3">
                     Body Information
                 </h2>
 
@@ -176,25 +156,21 @@
 
                     <!-- Height - EDITABLE -->
                     <div>
-                        <label class="block mb-1 text-xs font-medium">
+                        <label for="profile-height" class="block mb-1 text-xs font-medium">
                             Height (cm)
                         </label>
 
-                        <input type="number" formControlName="height" class="w-full px-3 py-1.5 rounded-lg text-sm
+                        <input type="number" id="profile-height" formControlName="height" class="w-full px-3 py-2 rounded-lg text-sm
                                    bg-[var(--surface-color)]
                                    text-[var(--primary-font-color)]
                                    border border-[var(--border-color)]
-                                   placeholder:text-[var(--secondary-font-color)]
-                                   focus:outline-none
-                                   focus:ring-1
-                                   focus:ring-[var(--primary-color)]
-                                   focus:border-[var(--primary-color)]" />
+                                   placeholder:text-[var(--secondary-font-color)]" />
 
                         @if (
                         profileForm.get('height')?.invalid &&
                         profileForm.get('height')?.touched
                         ) {
-                        <p class="mt-1 text-xs text-red-500">
+                        <p class="mt-1 text-xs text-[var(--danger-color)]">
                             Height is required.
                         </p>
                         }
@@ -203,25 +179,21 @@
 
                     <!-- Weight - EDITABLE -->
                     <div>
-                        <label class="block mb-1 text-xs font-medium">
+                        <label for="profile-weight" class="block mb-1 text-xs font-medium">
                             Weight (kg)
                         </label>
 
-                        <input type="number" formControlName="weight" class="w-full px-3 py-1.5 rounded-lg text-sm
+                        <input type="number" id="profile-weight" formControlName="weight" class="w-full px-3 py-2 rounded-lg text-sm
                                    bg-[var(--surface-color)]
                                    text-[var(--primary-font-color)]
                                    border border-[var(--border-color)]
-                                   placeholder:text-[var(--secondary-font-color)]
-                                   focus:outline-none
-                                   focus:ring-1
-                                   focus:ring-[var(--primary-color)]
-                                   focus:border-[var(--primary-color)]" />
+                                   placeholder:text-[var(--secondary-font-color)]" />
 
                         @if (
                         profileForm.get('weight')?.invalid &&
                         profileForm.get('weight')?.touched
                         ) {
-                        <p class="mt-1 text-xs text-red-500">
+                        <p class="mt-1 text-xs text-[var(--danger-color)]">
                             Weight is required.
                         </p>
                         }
@@ -230,30 +202,30 @@
 
                     <!-- BMI - NOT EDITABLE -->
                     <div>
-                        <label class="block mb-1 text-xs font-medium">
+                        <label for="profile-currentBMI" class="block mb-1 text-xs font-medium">
                             Current BMI
                         </label>
 
-                        <input type="number" formControlName="currentBMI" class="w-full px-3 py-1.5 rounded-lg text-sm
+                        <input type="number" id="profile-currentBMI" formControlName="currentBMI" class="w-full px-3 py-2 rounded-lg text-sm
                                    bg-[var(--background-color)]
                                    text-[var(--secondary-font-color)]
                                    border border-[var(--border-color)]
-                                   opacity-70
+                                   
                                    cursor-not-allowed" />
                     </div>
 
                     <!-- Activity Level - NOT EDITABLE -->
                     <div>
 
-                        <label class="block mb-1 text-xs font-medium">
+                        <label for="profile-activityLevelId" class="block mb-1 text-xs font-medium">
                             Activity Level
                         </label>
 
-                        <select formControlName="activityLevelId" class="w-full px-3 py-1.5 rounded-lg text-sm
+                        <select id="profile-activityLevelId" formControlName="activityLevelId" class="w-full px-3 py-2 rounded-lg text-sm
                bg-[var(--background-color)]
                text-[var(--secondary-font-color)]
                border border-[var(--border-color)]
-               opacity-70
+               
                cursor-not-allowed">
 
                             <option value="">
@@ -275,18 +247,14 @@
                     <!-- Fitness Goal - EDITABLE -->
                     <div>
 
-                        <label class="block mb-1 text-xs font-medium">
+                        <label for="profile-fitnessGoalId" class="block mb-1 text-xs font-medium">
                             Fitness Goal
                         </label>
 
-                        <select formControlName="fitnessGoalId" class="w-full px-3 py-1.5 rounded-lg text-sm
+                        <select id="profile-fitnessGoalId" formControlName="fitnessGoalId" class="w-full px-3 py-2 rounded-lg text-sm
                bg-[var(--surface-color)]
                text-[var(--primary-font-color)]
-               border border-[var(--border-color)]
-               focus:outline-none
-               focus:ring-1
-               focus:ring-[var(--primary-color)]
-               focus:border-[var(--primary-color)]">
+               border border-[var(--border-color)]">
 
                             <option value="">
                                 Select Fitness Goal
@@ -306,7 +274,7 @@
                         profileForm.get('fitnessGoalId')?.invalid &&
                         profileForm.get('fitnessGoalId')?.touched
                         ) {
-                        <p class="mt-1 text-xs text-red-500">
+                        <p class="mt-1 text-xs text-[var(--danger-color)]">
                             Fitness Goal is required.
                         </p>
                         }
@@ -321,68 +289,64 @@
             <!-- FINANCE -->
             <!-- ========================= -->
 
-            <div class="rounded-xl p-4
-                       bg-[var(--surface-color)]
-                       border border-[var(--border-color)]">
+            <div class="sheet">
 
-                <h2 class="text-sm font-semibold mb-3">
-                    Finance
-                </h2>
+                <div class="mb-3 flex items-center justify-between gap-3">
+                    <h2 class="text-lg font-extrabold">Finance</h2>
+                    <button type="button" class="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-semibold"
+                        [attr.aria-pressed]="money.visible()" (click)="money.toggle()">
+                        <mat-icon aria-hidden="true">{{ money.visible() ? 'visibility_off' : 'visibility' }}</mat-icon>
+                        {{ money.visible() ? 'Hide amounts' : 'Show amounts' }}
+                    </button>
+                </div>
+
+                @if (money.visible()) {
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
 
                     <!-- Monthly Income - EDITABLE -->
                     <div>
-                        <label class="block mb-1 text-xs font-medium">
-                            Monthly Income
+                        <label for="profile-monthlyIncome" class="block mb-1 text-xs font-medium">
+                            Monthly Income (₱)
                         </label>
 
-                        <input type="number" formControlName="monthlyIncome" class="w-full px-3 py-1.5 rounded-lg text-sm
+                        <input type="number" id="profile-monthlyIncome" formControlName="monthlyIncome" class="w-full px-3 py-2 rounded-lg text-sm
                                    bg-[var(--surface-color)]
                                    text-[var(--primary-font-color)]
                                    border border-[var(--border-color)]
-                                   placeholder:text-[var(--secondary-font-color)]
-                                   focus:outline-none
-                                   focus:ring-1
-                                   focus:ring-[var(--primary-color)]
-                                   focus:border-[var(--primary-color)]" />
+                                   placeholder:text-[var(--secondary-font-color)]" />
                     </div>
 
                     <!-- Savings Goal - EDITABLE -->
                     <div>
-                        <label class="block mb-1 text-xs font-medium">
-                            Savings Goal
+                        <label for="profile-savingsGoal" class="block mb-1 text-xs font-medium">
+                            Savings Goal (₱)
                         </label>
 
-                        <input type="number" formControlName="savingsGoal" class="w-full px-3 py-1.5 rounded-lg text-sm
+                        <input type="number" id="profile-savingsGoal" formControlName="savingsGoal" class="w-full px-3 py-2 rounded-lg text-sm
                                    bg-[var(--surface-color)]
                                    text-[var(--primary-font-color)]
                                    border border-[var(--border-color)]
-                                   placeholder:text-[var(--secondary-font-color)]
-                                   focus:outline-none
-                                   focus:ring-1
-                                   focus:ring-[var(--primary-color)]
-                                   focus:border-[var(--primary-color)]" />
+                                   placeholder:text-[var(--secondary-font-color)]" />
                     </div>
 
                     <!-- Current Savings - EDITABLE -->
                     <div>
-                        <label class="block mb-1 text-xs font-medium">
-                            Current Savings
+                        <label for="profile-currentSavings" class="block mb-1 text-xs font-medium">
+                            Current Savings (₱)
                         </label>
 
-                        <input type="number" formControlName="currentSavings" class="w-full px-3 py-1.5 rounded-lg text-sm
+                        <input type="number" id="profile-currentSavings" formControlName="currentSavings" class="w-full px-3 py-2 rounded-lg text-sm
                                    bg-[var(--surface-color)]
                                    text-[var(--primary-font-color)]
                                    border border-[var(--border-color)]
-                                   placeholder:text-[var(--secondary-font-color)]
-                                   focus:outline-none
-                                   focus:ring-1
-                                   focus:ring-[var(--primary-color)]
-                                   focus:border-[var(--primary-color)]" />
+                                   placeholder:text-[var(--secondary-font-color)]" />
                     </div>
 
                 </div>
+            } @else {
+                <p class="text-sm text-[var(--secondary-font-color)]">Your income and savings are hidden. Show the amounts to view or change them.</p>
+                }
             </div>
 
 
@@ -390,11 +354,9 @@
             <!-- NUTRITION TARGET -->
             <!-- ========================= -->
 
-            <div class="rounded-xl p-4
-                       bg-[var(--surface-color)]
-                       border border-[var(--border-color)]">
+            <div class="sheet">
 
-                <h2 class="text-sm font-semibold mb-3">
+                <h2 class="text-lg font-extrabold mb-3">
                     Nutrition Target
                 </h2>
 
@@ -402,57 +364,57 @@
 
                     <!-- Target Calories - NOT EDITABLE -->
                     <div>
-                        <label class="block mb-1 text-xs font-medium">
-                            Target Calories
+                        <label for="profile-targetCalories" class="block mb-1 text-xs font-medium">
+                            Target Calories (kcal)
                         </label>
 
-                        <input type="number" formControlName="targetCalories" class="w-full px-3 py-1.5 rounded-lg text-sm
+                        <input type="number" id="profile-targetCalories" formControlName="targetCalories" class="w-full px-3 py-2 rounded-lg text-sm
                                    bg-[var(--background-color)]
                                    text-[var(--secondary-font-color)]
                                    border border-[var(--border-color)]
-                                   opacity-70
+                                   
                                    cursor-not-allowed" />
                     </div>
 
                     <!-- Target Protein - NOT EDITABLE -->
                     <div>
-                        <label class="block mb-1 text-xs font-medium">
-                            Target Protein
+                        <label for="profile-targetProtein" class="block mb-1 text-xs font-medium">
+                            Target Protein (g)
                         </label>
 
-                        <input type="number" formControlName="targetProtein" class="w-full px-3 py-1.5 rounded-lg text-sm
+                        <input type="number" id="profile-targetProtein" formControlName="targetProtein" class="w-full px-3 py-2 rounded-lg text-sm
                                    bg-[var(--background-color)]
                                    text-[var(--secondary-font-color)]
                                    border border-[var(--border-color)]
-                                   opacity-70
+                                   
                                    cursor-not-allowed" />
                     </div>
 
                     <!-- Target Carbs - NOT EDITABLE -->
                     <div>
-                        <label class="block mb-1 text-xs font-medium">
-                            Target Carbs
+                        <label for="profile-targetCarbs" class="block mb-1 text-xs font-medium">
+                            Target Carbs (g)
                         </label>
 
-                        <input type="number" formControlName="targetCarbs" class="w-full px-3 py-1.5 rounded-lg text-sm
+                        <input type="number" id="profile-targetCarbs" formControlName="targetCarbs" class="w-full px-3 py-2 rounded-lg text-sm
                                    bg-[var(--background-color)]
                                    text-[var(--secondary-font-color)]
                                    border border-[var(--border-color)]
-                                   opacity-70
+                                   
                                    cursor-not-allowed" />
                     </div>
 
                     <!-- Target Fat - NOT EDITABLE -->
                     <div>
-                        <label class="block mb-1 text-xs font-medium">
-                            Target Fat
+                        <label for="profile-targetFat" class="block mb-1 text-xs font-medium">
+                            Target Fat (g)
                         </label>
 
-                        <input type="number" formControlName="targetFat" class="w-full px-3 py-1.5 rounded-lg text-sm
+                        <input type="number" id="profile-targetFat" formControlName="targetFat" class="w-full px-3 py-2 rounded-lg text-sm
                                    bg-[var(--background-color)]
                                    text-[var(--secondary-font-color)]
                                    border border-[var(--border-color)]
-                                   opacity-70
+                                   
                                    cursor-not-allowed" />
                     </div>
 
@@ -469,8 +431,9 @@
 
                 <button type="submit" [disabled]="isSaving" class="px-5 py-2 rounded-lg text-sm
                bg-[var(--primary-color)]
-               text-white
+               text-[var(--on-primary-color)]
                font-semibold
+               cursor-pointer
                hover:opacity-90
                transition
                disabled:opacity-50">
@@ -479,10 +442,12 @@
 
                 </button>
 
+                @if (saveError()) {
+                <span role="alert" class="text-sm text-[var(--danger-color)]">{{ saveError() }}</span>
+                }
+
                 @if (showSaved()) {
-                <span class="text-sm text-[var(--secondary-font-color)]">
-                    saved.
-                </span>
+                <span role="status" class="text-sm font-medium text-[var(--success-color)]">Profile saved.</span>
                 }
 
             </div>

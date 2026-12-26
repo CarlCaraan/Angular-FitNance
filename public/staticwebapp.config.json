@@ -1,6 +1,9 @@
 {
   "navigationFallback": {
     "rewrite": "/index.html",
-    "exclude": ["*.{css,js,png,gif,ico,jpg,jpeg,svg,woff,woff2,ttf,eot}"]
+    "exclude": ["*.{css,js,png,gif,ico,jpg,jpeg,svg,webmanifest,woff,woff2,ttf,eot}"]
+  },
+  "mimeTypes": {
+    ".webmanifest": "application/manifest+json"
   }
 }

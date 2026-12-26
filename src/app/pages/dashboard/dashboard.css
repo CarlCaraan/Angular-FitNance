@@ -1,0 +1,69 @@
+/* Daily target, set like the label on a food package */
+.label {
+  border: 2px solid var(--rule-color);
+  background: var(--surface-color);
+  padding: 0.5rem 0.75rem 0.75rem;
+}
+
+.label h2 {
+  font-size: 2.125rem;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.label .row,
+.ledger .row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--border-color);
+  padding: 0.4rem 0;
+}
+
+.label .thick {
+  border-top: 10px solid var(--rule-color);
+}
+
+.label .medium {
+  border-top: 4px solid var(--rule-color);
+}
+
+.calories {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.75rem;
+}
+
+.section-head h2 {
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+.amount {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--secondary-font-color);
+}
+
+.text-link {
+  color: var(--link-color);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

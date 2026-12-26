@@ -152,7 +152,6 @@ export class FoodDialog implements OnInit {
       next: (response) => {
         this.isSaving = false;
 
-        console.log('ADD FOOD RESPONSE:', response);
 
         // ==========================================
         // CLOSE DIALOG
@@ -209,7 +208,6 @@ export class FoodDialog implements OnInit {
       next: (response) => {
         this.isSaving = false;
 
-        console.log('UPDATE FOOD RESPONSE:', response);
 
         // ==========================================
         // CLOSE DIALOG

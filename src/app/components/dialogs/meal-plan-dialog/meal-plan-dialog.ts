@@ -6,6 +6,7 @@ import {
   Injector,
   OnInit,
   afterNextRender,
+  computed,
   inject,
   signal,
   viewChild,
@@ -26,9 +27,14 @@ import {
   tap,
 } from 'rxjs';
 import { MasterFood } from '../../../models/food/food';
-import { MealPlanItem, MealPlanRequest } from '../../../models/meal-plan/meal-plan';
+import {
+  MealPlanDetails,
+  MealPlanItem,
+  MealPlanRequest,
+} from '../../../models/meal-plan/meal-plan';
 import { FoodService } from '../../../services/food/food.service';
 import { MealPlanService } from '../../../services/meal-plan/meal-plan.service';
+import { MealTypesService } from '../../../services/setup/meal-types.service';
 
 export type MealPlanDialogData =
   { mode: 'add'; id?: never } | { mode: 'edit' | 'view'; id: string };
@@ -46,12 +52,23 @@ export class MealPlanDialog implements OnInit {
   private readonly dialogRef = inject(MatDialogRef<MealPlanDialog, boolean>);
   private readonly plans = inject(MealPlanService);
   private readonly foodService = inject(FoodService);
+  private readonly mealTypesService = inject(MealTypesService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
   private readonly foodRequests = new Subject<void>();
   private readonly foodSearchInput = viewChild<ElementRef<HTMLInputElement>>('foodSearchInput');
 
-  readonly plan = signal<MealPlanRequest | null>(null);
+  readonly plan = signal<MealPlanDetails | null>(null);
+  readonly totals = computed(() => {
+    const plan = this.plan();
+    return [
+      { label: 'Total calories', value: plan?.totalCalories, unit: 'kcal' },
+      { label: 'Protein', value: plan?.totalProtein, unit: 'g' },
+      { label: 'Carbs', value: plan?.totalCarbs, unit: 'g' },
+      { label: 'Fat', value: plan?.totalFat, unit: 'g' },
+      { label: 'Fiber', value: plan?.totalFiber, unit: 'g' },
+    ];
+  });
   readonly details = this.fb.array<ReturnType<MealPlanDialog['createItem']>>([]);
   readonly mealPlanForm = this.fb.nonNullable.group({
     planName: ['', [Validators.required, Validators.maxLength(150)]],
@@ -72,7 +89,8 @@ export class MealPlanDialog implements OnInit {
   readonly pickerOpen = signal(this.data.mode === 'add');
   readonly replacing = signal<ReturnType<MealPlanDialog['createItem']> | null>(null);
   readonly feedback = signal('');
-  readonly mealTypes = ['Breakfast', 'Lunch', 'Dinner', 'Snack'];
+  // Suggestions from Setup. These defaults stay when that list is empty or cannot load.
+  readonly mealTypes = signal(['Breakfast', 'Lunch', 'Dinner', 'Snack']);
   readonly foodPageSize = 6;
   foodPage = 1;
   private appliedFoodSearch = '';
@@ -108,6 +126,16 @@ export class MealPlanDialog implements OnInit {
         });
     }
     if (this.data.mode === 'view') return;
+
+    this.mealTypesService
+      .getMealTypes()
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        catchError(() => of([])),
+      )
+      .subscribe((types) => {
+        if (types.length) this.mealTypes.set(types.map((type) => type.mealTypeName));
+      });
 
     this.foodRequests
       .pipe(
@@ -188,7 +216,7 @@ export class MealPlanDialog implements OnInit {
     this.details.push(
       this.createItem({
         foodId,
-        mealType: previous?.mealType || 'Breakfast',
+        mealType: previous?.mealType || this.mealTypes()[0],
         mealDate: null,
         quantity: 1,
       }),

@@ -1,9 +1,13 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { MoneyVisibilityService } from '../money-visibility/money-visibility.service';
+import { clearTheme } from '../theme/theme-colors';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
+  private readonly money = inject(MoneyVisibilityService);
+
   // Key/name na gagamitin natin kapag sine-save
   // ang JWT token sa browser.
   private readonly tokenKey = 'fitnance_token';
@@ -88,5 +92,9 @@ export class AuthService {
     localStorage.removeItem(this.tokenKey);
     localStorage.removeItem(this.usernameKey);
     localStorage.removeItem(this.profileCompleteKey);
+
+    // Do not leave this user's theme for the next person.
+    clearTheme();
+    this.money.hide();
   }
 }

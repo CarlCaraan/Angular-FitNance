@@ -1,169 +1,112 @@
-<aside class="h-full flex flex-col transition-all duration-300 border-r" [class.w-64]="!isCollapsed"
-  [class.w-20]="isCollapsed" style="
-    background-color: var(--surface-color);
-    border-color: var(--border-color);
-    color: var(--primary-font-color);
-  ">
-  <!-- ========================================= -->
-  <!-- HEADER -->
-  <!-- ========================================= -->
+<!-- ========================================= -->
+<!-- PHONE HEADER -->
+<!-- ========================================= -->
 
-  <div class="h-16 flex items-center justify-between px-4 border-b" style="border-color: var(--secondary-color);">
+<header
+  class="flex h-14 items-center gap-2 border-b border-[var(--border-color)] bg-[var(--surface-color)] px-2 md:hidden"
+>
+  <button
+    type="button"
+    class="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-[var(--primary-font-color)]"
+    aria-label="Open menu"
+    aria-controls="app-menu"
+    [attr.aria-expanded]="mobileOpen()"
+    (click)="mobileOpen.set(true)"
+  >
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span class="text-xl font-black text-[var(--primary-font-color)]"
+    >Fit<span class="text-[var(--link-color)]">Nance</span></span
+  >
+</header>
 
-    <!-- Logo -->
+@if (mobileOpen()) {
+  <div class="fixed inset-0 z-40 bg-black/50 md:hidden" (click)="mobileOpen.set(false)"></div>
+}
 
-    @if (!isCollapsed) {
+<!-- ========================================= -->
+<!-- MENU -->
+<!-- ========================================= -->
 
-    <h1 class="text-2xl font-bold text-[var(--primary-font-color)]">
-      Fit<span class="text-[var(--secondary-color)]">Nance</span>
-    </h1>
-
-    } @else {
-
-    <span class="text-xl font-bold text-[var(--primary-font-color)]">
-      F
-    </span>
-
-    }
-
-    <!-- Toggle Button -->
-
-    <button type="button" (click)="toggleSidebar()" class="p-2 rounded-lg transition"
-      style="color: var(--primary-font-color);" onmouseover="this.style.backgroundColor='var(--secondary-color)'"
-      onmouseout="this.style.backgroundColor='transparent'">
-      ☰
+<aside
+  id="app-menu"
+  class="flex h-full flex-col border-r border-[var(--border-color)] bg-[var(--surface-color)] text-[var(--primary-font-color)] transition-[width,transform,visibility] duration-200 max-md:fixed max-md:inset-y-0 max-md:left-0 max-md:z-40 max-md:w-72"
+  [class]="
+    (isCollapsed() ? 'md:w-[4.5rem]' : 'md:w-60') +
+    (mobileOpen() ? '' : ' max-md:invisible max-md:-translate-x-full')
+  "
+>
+  <div
+    class="flex h-16 shrink-0 items-center justify-between px-3"
+    [class.md:justify-center]="isCollapsed()"
+  >
+    <span class="px-2 text-2xl font-black" [class.md:hidden]="isCollapsed()"
+      >Fit<span class="text-[var(--link-color)]">Nance</span></span
+    >
+    <button
+      type="button"
+      class="hidden h-10 w-10 cursor-pointer items-center justify-center rounded-lg transition-colors hover:bg-[var(--hover-color)] md:flex"
+      [attr.aria-label]="isCollapsed() ? 'Expand menu' : 'Collapse menu'"
+      [attr.aria-expanded]="!isCollapsed()"
+      (click)="toggleSidebar()"
+    >
+      <mat-icon>{{ isCollapsed() ? 'menu' : 'menu_open' }}</mat-icon>
     </button>
-
+    <button
+      type="button"
+      class="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg md:hidden"
+      aria-label="Close menu"
+      (click)="mobileOpen.set(false)"
+    >
+      <mat-icon>close</mat-icon>
+    </button>
   </div>
 
-
-  <!-- ========================================= -->
-  <!-- NAVIGATION -->
-  <!-- ========================================= -->
-
-  <nav class="flex-1 p-3">
-
-    <!-- Dashboard -->
-
-    <a routerLink="/dashboard" routerLinkActive="bg-[var(--secondary-color)]"
-      [routerLinkActiveOptions]="{ exact: true }" class="flex items-center gap-3 px-3 py-3 rounded-lg transition"
-      style="color: var(--primary-font-color);">
-      <span>🪟</span>
-
-      @if (!isCollapsed) {
-      <span>Dashboard</span>
-      }
-    </a>
-
-    <!-- Setup -->
-
-    <a routerLink="/setup" routerLinkActive="bg-[var(--secondary-color)]" outerLinkActive="bg-[var(--secondary-color)]"
-      [routerLinkActiveOptions]="{ exact: true }" class="flex items-center gap-3 px-3 py-3 rounded-lg transition"
-      style="color: var(--primary-font-color);">
-      <span>🛠️</span>
-
-      @if (!isCollapsed) {
-      <span>Setup</span>
-      }
-
-    </a>
-
-    <!-- Food List -->
-
-    <a routerLink="/food" routerLinkActive="bg-[var(--secondary-color)]" outerLinkActive="bg-[var(--secondary-color)]"
-      [routerLinkActiveOptions]="{ exact: true }" class="flex items-center gap-3 px-3 py-3 rounded-lg transition"
-      style="color: var(--primary-font-color);">
-      <span>🥑</span>
-
-      @if (!isCollapsed) {
-      <span>Food List</span>
-      }
-
-    </a>
-
-    <!-- Meal Plan -->
-
-    <a routerLink="/meal" routerLinkActive="bg-[var(--secondary-color)]" outerLinkActive="bg-[var(--secondary-color)]"
-      [routerLinkActiveOptions]="{ exact: true }" class="flex items-center gap-3 px-3 py-3 rounded-lg transition"
-      style="color: var(--primary-font-color);">
-      <span>🍽️</span>
-
-      @if (!isCollapsed) {
-      <span>Meal Plan</span>
-      }
-
-    </a>
-
-    <!-- Workout Plan -->
-
-    <a routerLink="/workout" routerLinkActive="bg-[var(--secondary-color)]"
-      outerLinkActive="bg-[var(--secondary-color)]" [routerLinkActiveOptions]="{ exact: true }"
-      class="flex items-center gap-3 px-3 py-3 rounded-lg transition" style="color: var(--primary-font-color);">
-      <span>🏋️‍♂️</span>
-
-      @if (!isCollapsed) {
-      <span>Workout Plan</span>
-      }
-
-    </a>
-
-    <!-- Profile -->
-
-    <a routerLink="/profile" routerLinkActive="bg-[var(--secondary-color)]"
-      outerLinkActive="bg-[var(--secondary-color)]" [routerLinkActiveOptions]="{ exact: true }"
-      class="flex items-center gap-3 px-3 py-3 rounded-lg transition" style="color: var(--primary-font-color);">
-      <span>👤</span>
-
-      @if (!isCollapsed) {
-      <span>Profile</span>
-      }
-
-    </a>
-
-
-    <!-- Progress -->
-
-    <a routerLink="/progress" routerLinkActive="bg-[var(--secondary-color)]" [routerLinkActiveOptions]="{ exact: true }"
-      class="flex items-center gap-3 px-3 py-3 rounded-lg transition" style="color: var(--primary-font-color);">
-      <span>📊</span>
-
-      @if (!isCollapsed) {
-      <span>Progress</span>
-      }
-    </a>
-
-
-    <!-- Settings -->
-
-    <a routerLink="/settings" routerLinkActive="bg-[var(--secondary-color)]" [routerLinkActiveOptions]="{ exact: true }"
-      class="flex items-center gap-3 px-3 py-3 rounded-lg transition" style="color: var(--primary-font-color);">
-      <span>⚙️</span>
-
-      @if (!isCollapsed) {
-      <span>Settings</span>
-      }
-    </a>
-
+  <nav class="flex-1 overflow-y-auto px-3 py-2" aria-label="Main">
+    @for (group of groups; track $index; let first = $first) {
+      <ul
+        class="grid gap-1"
+        [class]="first ? '' : 'mt-3 border-t border-[var(--border-color)] pt-3'"
+      >
+        @for (item of group; track item.path) {
+          <li>
+            <a
+              [routerLink]="item.path"
+              routerLinkActive="!border-[var(--link-color)] font-bold"
+              #link="routerLinkActive"
+              ariaCurrentWhenActive="page"
+              class="flex h-11 items-center gap-3 border-l-4 border-transparent px-3 text-sm text-[var(--primary-font-color)] transition-colors"
+              [class.hover:bg-[var(--hover-color)]]="!link.isActive"
+              [class.md:justify-center]="isCollapsed()"
+              [attr.title]="isCollapsed() ? item.label : null"
+              (click)="mobileOpen.set(false)"
+            >
+              <mat-icon class="shrink-0" aria-hidden="true">{{ item.icon }}</mat-icon>
+              <span class="flex-1" [class.md:sr-only]="isCollapsed()">{{ item.label }}</span>
+              @if (item.soon) {
+                <span
+                  class="text-xs font-normal text-[var(--secondary-font-color)]"
+                  [class.md:hidden]="isCollapsed()"
+                  >Soon</span
+                >
+              }
+            </a>
+          </li>
+        }
+      </ul>
+    }
   </nav>
 
-
-  <!-- ========================================= -->
-  <!-- LOGOUT -->
-  <!-- ========================================= -->
-
-  <div class="p-3 border-t" style="border-color: var(--secondary-color);">
-
-    <button type="button" (click)="logout()" class="w-full flex items-center gap-3 px-3 py-3 rounded-lg transition"
-      style="color: var(--primary-font-color);" onmouseover="this.style.backgroundColor='var(--secondary-color)'"
-      onmouseout="this.style.backgroundColor='transparent'">
-      <span>🚪</span>
-
-      @if (!isCollapsed) {
-      <span>Logout</span>
-      }
-
+  <div class="border-t border-[var(--border-color)] p-3">
+    <button
+      type="button"
+      class="flex h-11 w-full cursor-pointer items-center gap-3 rounded-lg px-3 text-sm transition-colors hover:bg-[var(--hover-color)]"
+      [class.md:justify-center]="isCollapsed()"
+      [attr.title]="isCollapsed() ? 'Logout' : null"
+      (click)="logout()"
+    >
+      <mat-icon class="shrink-0" aria-hidden="true">logout</mat-icon>
+      <span [class.md:sr-only]="isCollapsed()">Logout</span>
     </button>
-
   </div>
-
 </aside>

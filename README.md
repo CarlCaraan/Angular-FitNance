@@ -1,59 +1,97 @@
 # FitNance
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.7.
+FitNance helps people plan meals, reach fitness goals and keep an eye on their savings. This is the Angular website.
 
-## Development server
+The API is in a separate repository: [NetcoreApi-FitNance](https://github.com/CarlCaraan/NetcoreApi-FitNance).
 
-To start a local development server, run:
+**Current version:** 1.0.0. See the [changelog](CHANGELOG.md).
 
-```bash
-ng serve
-```
+## Features
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- **Daily target:** calories, protein, carbs and fat, based on body details, activity and goal.
+- **Food list:** system foods, plus foods that users add themselves.
+- **Meal plans:** foods by date and meal, with nutrition totals.
+- **Savings:** progress toward a goal. Amounts stay hidden until the user shows them.
+- **Themes:** light, dark or system mode, with ready-made or custom colors.
+- **Setup:** the lists used across the app. Only admins can change them.
 
-## Code scaffolding
+Workout Plan and Progress are in the menu but not built yet.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Set up
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+You need Node.js 24 and the API running at `https://localhost:7114`. To use another address, change `src/environments/environment.ts`.
 
 ```bash
-ng build
+npm ci
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Then open `http://localhost:4200`.
 
-## Running unit tests
+| Command | What it does |
+| --- | --- |
+| `npm start` | Runs the website and reloads it when a file changes |
+| `npm test` | Runs the unit tests |
+| `npm run build` | Builds for production into `dist/` |
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Project structure
 
-```bash
-ng test
-```
+| Folder in `src/app` | Holds |
+| --- | --- |
+| `pages` | One folder for each page |
+| `components` | Sidebar, dialogs and other shared parts |
+| `layouts` | The frame around the pages after login |
+| `services` | API calls, theme and sign-in state |
+| `models` | Types for API data |
+| `guards`, `interceptors` | Login checks, and the token added to API calls |
 
-## Running end-to-end tests
+## UI guide
 
-For end-to-end (e2e) testing, run:
+### Themes
 
-```bash
-ng e2e
-```
+Each user has a saved mode (light, dark or system) and five colors. `services/theme/theme-colors.ts` applies them as CSS variables. It also picks readable text for each color, so a custom theme cannot hide text or buttons.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+The theme is cached in `localStorage` as `fitnance_theme`, so it shows from the first paint. It is removed on logout.
 
-## Additional Resources
+Use the variables from `src/styles.css` instead of fixed colors:
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+| Variable | Use |
+| --- | --- |
+| `--primary-color` with `--on-primary-color` | Main buttons and the text on them |
+| `--secondary-color` | Source of the link color |
+| `--link-color` | Links, icons, focus outlines and the selected menu item |
+| `--primary-font-color`, `--secondary-font-color` | Main and supporting text |
+| `--background-color`, `--surface-color`, `--border-color` | Page, cards and dividers |
+| `--input-border-color` | Borders of form fields |
+| `--danger-color`, `--success-color` | Error and success text |
+
+### Look
+
+Pages are laid out like a nutrition label and a passbook: heavy rules, square corners and strong type (Archivo). Start a new part of a page with the `sheet` class instead of a rounded card.
+
+### Private amounts
+
+Income and savings are hidden until the user selects **Show amounts**. Use `MoneyVisibilityService` wherever an amount appears.
+
+### Buttons and dialogs
+
+- Use `matButton="elevated"` for the main action, and plain `matButton` for Cancel and other secondary actions.
+- Pass `danger: true` to `ConfirmDialog` when the action deletes data. Its `icon` is a Material icon name.
+
+### Layout
+
+The menu is a sidebar from 768px up, and opens from the header on smaller screens. Pages that are not built yet use `<app-coming-soon>`.
+
+### Icons
+
+The source is `public/favicon.svg`. If you change it, export these again: `favicon.ico` (16, 32 and 48px), `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` and `apple-touch-icon.png` (180px). The last two have a solid background.
+
+## Release a version
+
+Versions follow [Semantic Versioning](https://semver.org). Use the same number for the website and the API when they are released together.
+
+1. Run `npm version 1.1.0 --no-git-tag-version` with the new number. The Settings page shows it.
+2. Add the changes to `CHANGELOG.md`, and update the version at the top of this file.
+3. After the changes are merged, tag them: `git tag v1.1.0`, then `git push origin v1.1.0`.
+
+Pushing to `main` builds the website and runs the tests. It does not deploy, because the deployment workflow's push trigger is turned off.

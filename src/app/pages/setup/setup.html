@@ -1,0 +1,123 @@
+<div class="p-4 md:px-10 md:py-8 bg-[var(--background-color)] text-[var(--primary-font-color)]">
+  <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="text-2xl font-extrabold">Setup</h1>
+      <p class="mt-1 text-sm text-[var(--secondary-font-color)]">
+        {{
+          canManage()
+            ? 'View and manage the lists used across FitNance.'
+            : 'View the lists used across FitNance. Only admins can change them.'
+        }}
+      </p>
+    </div>
+    @if (canManage()) {
+      <button matButton="elevated" type="button" [disabled]="busy()" (click)="open()">
+        <mat-icon>add</mat-icon>
+        Add {{ section().itemName }}
+      </button>
+    }
+  </div>
+
+  <nav
+    class="mb-3 flex flex-wrap gap-x-6 border-b border-[var(--border-color)]"
+    aria-label="Setup lists"
+  >
+    @for (item of sections; track item.resource) {
+      <button
+        type="button"
+        class="-mb-px border-b-4 py-2 text-sm text-[var(--primary-font-color)] focus-visible:outline-2 focus-visible:outline-[var(--primary-color)]"
+        [class]="
+          item === section()
+            ? 'border-[var(--link-color)] font-bold'
+            : 'border-transparent cursor-pointer'
+        "
+        [attr.aria-current]="item === section() ? 'true' : null"
+        (click)="select(item)"
+      >
+        {{ item.title }}
+      </button>
+    }
+  </nav>
+
+  <p class="mb-3 text-xs text-[var(--secondary-font-color)]">{{ section().hint }}</p>
+
+  @if (loadError()) {
+    <p role="alert" class="text-sm text-[var(--primary-font-color)]">
+      Could not load {{ section().title }}.
+      <button matButton type="button" (click)="load()">Retry</button>
+    </p>
+  } @else if (busy() && !records().length) {
+    <p role="status" class="p-6 text-center text-xs text-[var(--secondary-font-color)]">
+      Loading {{ section().title }}…
+    </p>
+  } @else {
+    <div
+      tabindex="0"
+      role="region"
+      aria-label="Setup records"
+      class="overflow-x-auto rounded-lg border border-[var(--border-color)] bg-[var(--surface-color)]"
+    >
+      <table class="w-full text-left text-xs text-[var(--primary-font-color)]">
+        <thead class="table-head">
+          <tr class="border-b border-[var(--border-color)]">
+            <th scope="col" class="p-3">ID</th>
+            @for (field of section().fields; track field.key) {
+              <th scope="col" class="p-3">{{ field.label }}</th>
+            }
+            @if (canManage()) {
+              <th scope="col" class="p-3 text-right">Actions</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (record of records(); track record[section().idKey]) {
+            <tr class="border-b border-[var(--border-color)] last:border-b-0">
+              <td class="p-3">{{ record[section().idKey] }}</td>
+              @for (field of section().fields; track field.key; let first = $first) {
+                <td
+                  class="p-3"
+                  [class.font-medium]="first"
+                  [class]="field.key === 'description' ? 'min-w-40 !whitespace-normal' : ''"
+                >
+                  {{ record[field.key] ?? '—' }}
+                </td>
+              }
+              @if (canManage()) {
+                <td class="p-2 text-right whitespace-nowrap">
+                  <button
+                    matIconButton
+                    type="button"
+                    [attr.aria-label]="'Edit ' + nameOf(record)"
+                    [disabled]="busy()"
+                    (click)="open(record)"
+                  >
+                    <mat-icon>edit</mat-icon>
+                  </button>
+                  <button
+                    matIconButton
+                    class="danger-icon"
+                    type="button"
+                    [attr.aria-label]="'Delete ' + nameOf(record)"
+                    [disabled]="busy()"
+                    (click)="remove(record)"
+                  >
+                    <mat-icon>delete_outline</mat-icon>
+                  </button>
+                </td>
+              }
+            </tr>
+          } @empty {
+            <tr>
+              <td
+                [attr.colspan]="section().fields.length + 2"
+                class="p-6 text-center text-[var(--secondary-font-color)]"
+              >
+                No records found.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

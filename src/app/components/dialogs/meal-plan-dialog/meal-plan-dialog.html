@@ -18,6 +18,16 @@
         <p class="muted mb-4">
           {{ plan()?.startDate ?? 'No start date' }} · {{ plan()?.endDate ?? 'No end date' }}
         </p>
+        <dl class="field-grid panel mb-4" aria-label="Plan totals">
+          @for (total of totals(); track total.label) {
+            <div>
+              <dt class="muted text-xs">{{ total.label }}</dt>
+              <dd class="font-semibold">
+                {{ (total.value | number: '1.0-2') ?? '—' }} {{ total.unit }}
+              </dd>
+            </div>
+          }
+        </dl>
         <ul class="grid gap-2">
           @for (item of plan()?.details; track item.mealPlanDetailId) {
             <li class="panel">
@@ -152,7 +162,7 @@
 
             <p role="status" class="muted" [class.sr-only]="!feedback()">{{ feedback() }}</p>
             <datalist id="meal-plan-meal-types">
-              @for (mealType of mealTypes; track mealType) {
+              @for (mealType of mealTypes(); track mealType) {
                 <option [value]="mealType"></option>
               }
             </datalist>
@@ -175,6 +185,7 @@
                       </button>
                       <button
                         matIconButton
+                        class="danger-icon"
                         type="button"
                         [attr.aria-label]="'Remove ' + foodName"
                         (click)="removeItem(i)"
@@ -247,7 +258,6 @@
       <button
         matButton="elevated"
         type="submit"
-        class="!bg-[var(--primary-color)] !text-[var(--primary-font-color)]"
         [disabled]="loading() || saving() || loadFailed()"
       >
         {{ saving() ? 'Saving…' : 'Save Meal Plan' }}

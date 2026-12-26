@@ -78,6 +78,9 @@ export interface UpdateProfileRequest {
   savingsGoal: number;
   currentSavings: number;
 
+  bmr?: number;
+  tdee?: number;
+
   targetCalories: number;
   targetProtein: number;
   targetCarbs: number;

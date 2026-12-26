@@ -4,17 +4,18 @@
 </div>
 }
 
-<div class="min-h-screen flex items-center justify-center px-4 py-6
+<main class="min-h-dvh flex items-center justify-center px-4 py-6
          bg-[var(--background-color)]">
-  <div class="w-full max-w-md rounded-2xl shadow-lg p-6
+  <div class="w-full max-w-md  p-6
            bg-[var(--surface-color)]
-           border border-[var(--border-color)]">
+           border-2 border-[var(--rule-color)]">
 
     <!-- Logo -->
     <div class="text-center mb-6">
 
-      <h1 class="text-3xl font-bold text-[var(--primary-font-color)]">
-        Fit<span class="text-[var(--secondary-color)]">Nance</span>
+      <img src="favicon.svg" alt="" width="48" height="48" class="mx-auto mb-3" />
+        <h1 class="text-3xl font-black text-[var(--primary-font-color)]">
+        Fit<span class="text-[var(--link-color)]">Nance</span>
       </h1>
 
       <p class="text-sm text-[var(--secondary-font-color)] mt-1">
@@ -29,57 +30,19 @@
 
       <!-- Error Message -->
       @if (errorMessage()) {
-      <div class="mb-5 p-3 rounded-lg
-                 bg-red-50 border border-red-200
-                 flex items-center justify-between gap-3">
-
-        <p class="text-sm text-red-600">
-          {{ errorMessage() }}
-        </p>
-
-        <button type="button" (click)="errorMessage.set('')" class="text-red-400 hover:text-red-600
-                   font-bold text-lg leading-none">
-          &times;
-        </button>
-
-      </div>
-      }
+            <div role="alert" class="mb-5 flex items-center justify-between gap-3 rounded-lg border border-current py-1 pr-1 pl-3 text-[var(--danger-color)]">
+                <p class="py-2 text-sm">{{ errorMessage() }}</p>
+                <button type="button" (click)="errorMessage.set('')" aria-label="Dismiss message" class="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-lg">&times;</button>
+            </div>
+            }
 
 
-      <!-- Last Name -->
-      <div class="mb-3">
-
-        <label for="lastName" class="block text-xs font-medium
-                 text-[var(--primary-font-color)] mb-1">
-          Last Name
-        </label>
-
-        <input id="lastName" type="text" formControlName="lastName" autocomplete="family-name"
-          placeholder="Enter your last name" class="w-full px-3 py-2.5 text-sm rounded-lg
-                 bg-[var(--surface-color)]
-                 text-[var(--primary-font-color)]
-                 border border-[var(--border-color)]
-                 placeholder:text-[var(--secondary-font-color)]
-                 focus:outline-none focus:ring-2
-                 focus:ring-[var(--primary-color)]
-                 focus:border-[var(--primary-color)]" />
-
-        @if (
-        registerForm.get('lastName')?.touched &&
-        registerForm.get('lastName')?.hasError('required')
-        ) {
-        <p class="text-xs text-red-500 mt-1">
-          Last name is required.
-        </p>
-        }
-
-      </div>
-
+      <div class="grid gap-x-3 sm:grid-cols-2">
 
       <!-- First Name -->
       <div class="mb-3">
 
-        <label for="firstName" class="block text-xs font-medium
+        <label for="firstName" class="block text-sm font-medium
                  text-[var(--primary-font-color)] mb-1">
           First Name
         </label>
@@ -89,16 +52,13 @@
                  bg-[var(--surface-color)]
                  text-[var(--primary-font-color)]
                  border border-[var(--border-color)]
-                 placeholder:text-[var(--secondary-font-color)]
-                 focus:outline-none focus:ring-2
-                 focus:ring-[var(--primary-color)]
-                 focus:border-[var(--primary-color)]" />
+                 placeholder:text-[var(--secondary-font-color)]" />
 
         @if (
         registerForm.get('firstName')?.touched &&
         registerForm.get('firstName')?.hasError('required')
         ) {
-        <p class="text-xs text-red-500 mt-1">
+        <p class="text-xs text-[var(--danger-color)] mt-1">
           First name is required.
         </p>
         }
@@ -106,12 +66,41 @@
       </div>
 
 
+      <!-- Last Name -->
+      <div class="mb-3">
+
+        <label for="lastName" class="block text-sm font-medium
+                 text-[var(--primary-font-color)] mb-1">
+          Last Name
+        </label>
+
+        <input id="lastName" type="text" formControlName="lastName" autocomplete="family-name"
+          placeholder="Enter your last name" class="w-full px-3 py-2.5 text-sm rounded-lg
+                 bg-[var(--surface-color)]
+                 text-[var(--primary-font-color)]
+                 border border-[var(--border-color)]
+                 placeholder:text-[var(--secondary-font-color)]" />
+
+        @if (
+        registerForm.get('lastName')?.touched &&
+        registerForm.get('lastName')?.hasError('required')
+        ) {
+        <p class="text-xs text-[var(--danger-color)] mt-1">
+          Last name is required.
+        </p>
+        }
+
+      </div>
+
+      </div>
+
+
       <!-- Middle Name -->
       <div class="mb-3">
 
-        <label for="middleName" class="block text-xs font-medium
+        <label for="middleName" class="block text-sm font-medium
                  text-[var(--primary-font-color)] mb-1">
-          Middle Name
+          Middle Name <span class="font-normal text-[var(--secondary-font-color)]">(optional)</span>
         </label>
 
         <input id="middleName" type="text" formControlName="middleName" autocomplete="additional-name"
@@ -119,10 +108,7 @@
                  bg-[var(--surface-color)]
                  text-[var(--primary-font-color)]
                  border border-[var(--border-color)]
-                 placeholder:text-[var(--secondary-font-color)]
-                 focus:outline-none focus:ring-2
-                 focus:ring-[var(--primary-color)]
-                 focus:border-[var(--primary-color)]" />
+                 placeholder:text-[var(--secondary-font-color)]" />
 
       </div>
 
@@ -130,37 +116,34 @@
       <!-- Username -->
       <div class="mb-3">
 
-        <label for="username" class="block text-xs font-medium
+        <label for="username" class="block text-sm font-medium
                  text-[var(--primary-font-color)] mb-1">
           Username
         </label>
 
-        <input id="username" type="text" formControlName="username" autocomplete="username"
+        <input id="username" type="text" formControlName="username" autocomplete="username" autocapitalize="none"
           placeholder="Create a username" class="w-full px-3 py-2.5 text-sm rounded-lg
                  bg-[var(--surface-color)]
                  text-[var(--primary-font-color)]
                  border border-[var(--border-color)]
-                 placeholder:text-[var(--secondary-font-color)]
-                 focus:outline-none focus:ring-2
-                 focus:ring-[var(--primary-color)]
-                 focus:border-[var(--primary-color)]" />
+                 placeholder:text-[var(--secondary-font-color)]" />
 
         @if (registerForm.get('username')?.touched) {
 
         @if (registerForm.get('username')?.hasError('required')) {
-        <p class="text-xs text-red-500 mt-1">
+        <p class="text-xs text-[var(--danger-color)] mt-1">
           Username is required.
         </p>
         }
 
         @if (registerForm.get('username')?.hasError('minlength')) {
-        <p class="text-xs text-red-500 mt-1">
+        <p class="text-xs text-[var(--danger-color)] mt-1">
           Username must be at least 4 characters.
         </p>
         }
 
         @if (registerForm.get('username')?.hasError('maxlength')) {
-        <p class="text-xs text-red-500 mt-1">
+        <p class="text-xs text-[var(--danger-color)] mt-1">
           Username cannot exceed 50 characters.
         </p>
         }
@@ -173,31 +156,28 @@
       <!-- Password -->
       <div class="mb-3">
 
-        <label for="password" class="block text-xs font-medium
+        <label for="password" class="block text-sm font-medium
                  text-[var(--primary-font-color)] mb-1">
           Password
         </label>
 
-        <input id="password" type="password" formControlName="password" autocomplete="new-password"
+        <input id="password" [type]="showPassword() ? 'text' : 'password'" formControlName="password" autocomplete="new-password"
           placeholder="Create a password" class="w-full px-3 py-2.5 text-sm rounded-lg
                  bg-[var(--surface-color)]
                  text-[var(--primary-font-color)]
                  border border-[var(--border-color)]
-                 placeholder:text-[var(--secondary-font-color)]
-                 focus:outline-none focus:ring-2
-                 focus:ring-[var(--primary-color)]
-                 focus:border-[var(--primary-color)]" />
+                 placeholder:text-[var(--secondary-font-color)]" />
 
         @if (registerForm.get('password')?.touched) {
 
         @if (registerForm.get('password')?.hasError('required')) {
-        <p class="text-xs text-red-500 mt-1">
+        <p class="text-xs text-[var(--danger-color)] mt-1">
           Password is required.
         </p>
         }
 
         @if (registerForm.get('password')?.hasError('minlength')) {
-        <p class="text-xs text-red-500 mt-1">
+        <p class="text-xs text-[var(--danger-color)] mt-1">
           Password must be at least 8 characters.
         </p>
         }
@@ -210,27 +190,24 @@
       <!-- Confirm Password -->
       <div class="mb-5">
 
-        <label for="confirmPassword" class="block text-xs font-medium
+        <label for="confirmPassword" class="block text-sm font-medium
                  text-[var(--primary-font-color)] mb-1">
           Confirm Password
         </label>
 
-        <input id="confirmPassword" type="password" formControlName="confirmPassword" autocomplete="new-password"
+        <input id="confirmPassword" [type]="showPassword() ? 'text' : 'password'" formControlName="confirmPassword" autocomplete="new-password"
           placeholder="Confirm your password" class="w-full px-3 py-2.5 text-sm rounded-lg
                  bg-[var(--surface-color)]
                  text-[var(--primary-font-color)]
                  border border-[var(--border-color)]
-                 placeholder:text-[var(--secondary-font-color)]
-                 focus:outline-none focus:ring-2
-                 focus:ring-[var(--primary-color)]
-                 focus:border-[var(--primary-color)]" />
+                 placeholder:text-[var(--secondary-font-color)]" />
 
         @if (registerForm.get('confirmPassword')?.touched) {
 
         @if (
         registerForm.get('confirmPassword')?.hasError('required')
         ) {
-        <p class="text-xs text-red-500 mt-1">
+        <p class="text-xs text-[var(--danger-color)] mt-1">
           Please confirm your password.
         </p>
         }
@@ -239,7 +216,7 @@
         !registerForm.get('confirmPassword')?.hasError('required') &&
         registerForm.hasError('passwordMismatch')
         ) {
-        <p class="text-xs text-red-500 mt-1">
+        <p class="text-xs text-[var(--danger-color)] mt-1">
           Passwords do not match.
         </p>
         }
@@ -249,12 +226,19 @@
       </div>
 
 
+      <label class="mb-5 flex w-fit cursor-pointer items-center gap-2 text-sm text-[var(--primary-font-color)]">
+        <input type="checkbox" class="h-4 w-4" [checked]="showPassword()" (change)="showPassword.set(!showPassword())" />
+        Show passwords
+      </label>
+
+
       <!-- Register Button -->
       <button type="submit" [disabled]="isLoading" class="w-full bg-[var(--primary-color)]
-               text-white py-2.5 rounded-lg
+               text-[var(--on-primary-color)] py-2.5 rounded-lg
                text-sm font-semibold
                hover:opacity-90
                transition duration-200
+               cursor-pointer
                disabled:opacity-60
                disabled:cursor-not-allowed">
 
@@ -277,9 +261,9 @@
       </p>
 
       <a routerLink="/login" class="inline-block mt-1
-               text-sm text-[var(--secondary-color)]
+               text-sm text-[var(--link-color)]
                font-semibold
-               hover:opacity-80
+               hover:underline
                cursor-pointer">
         Login
       </a>
@@ -287,4 +271,4 @@
     </div>
 
   </div>
-</div>
+</main>

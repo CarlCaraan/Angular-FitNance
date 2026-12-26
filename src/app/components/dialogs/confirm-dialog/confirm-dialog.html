@@ -1,29 +1,30 @@
-<div class="p-6 text-center bg-[var(--surface-color)] text-[var(--primary-font-color)]">
+<div class="p-6 text-center">
+  <mat-icon
+    class="!h-10 !w-10 !text-[2.5rem]"
+    [class]="data.danger ? '!text-[var(--danger-color)]' : '!text-[var(--link-color)]'"
+    aria-hidden="true"
+    >{{ data.icon || 'help_outline' }}</mat-icon
+  >
 
-    <div class="text-4xl mb-3">
-        {{ data.icon || '❓' }}
-    </div>
+  <h2 mat-dialog-title class="!mt-2 !p-0 !text-lg !font-bold !text-[var(--primary-font-color)]">
+    {{ data.title }}
+  </h2>
 
-    <h2 class="text-lg font-bold text-[var(--primary-font-color)]">
-        {{ data.title }}
-    </h2>
+  <p class="mt-1 text-sm break-words whitespace-pre-line text-[var(--secondary-font-color)]">
+    {{ data.message }}
+  </p>
 
-    <p class="text-sm text-[var(--secondary-font-color)] mt-2">
-        {{ data.message }}
-    </p>
-
-    <div class="flex justify-center gap-3 mt-6">
-
-        <button mat-button [mat-dialog-close]="false"
-            class="!text-[var(--secondary-font-color)] hover:!bg-[var(--hover-color)]">
-            {{ data.cancelText || 'Cancel' }}
-        </button>
-
-        <button mat-flat-button [mat-dialog-close]="true"
-            class="!bg-[var(--primary-color)] !text-white hover:!opacity-90">
-            {{ data.confirmText || 'Confirm' }}
-        </button>
-
-    </div>
-
+  <div class="mt-6 flex justify-center gap-3">
+    <button matButton type="button" [mat-dialog-close]="false">
+      {{ data.cancelText || 'Cancel' }}
+    </button>
+    <button
+      matButton="filled"
+      type="button"
+      [class.danger-button]="data.danger"
+      [mat-dialog-close]="true"
+    >
+      {{ data.confirmText || 'Confirm' }}
+    </button>
+  </div>
 </div>

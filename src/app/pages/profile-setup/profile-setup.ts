@@ -17,6 +17,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { ConfirmDialog } from '../../components/dialogs/confirm-dialog/confirm-dialog';
 import { MatDialog } from '@angular/material/dialog';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { applyThemeToDocument } from '../../services/theme/theme-colors';
 import { AuthService } from '../../services/authentication/auth.service';
 
 @Component({
@@ -64,6 +65,17 @@ export class ProfileSetup implements OnInit {
   targetCarbs: number = -1;
   activityLevelName: string = '';
   goalName: string = '';
+  resultError = '';
+  saveError = '';
+
+  readonly steps = [
+    'User Info',
+    'Fitness Goal',
+    'Activity Level',
+    'Finance Goal',
+    'System Theme',
+    'Result',
+  ];
 
   ngOnInit(): void {
     this.loadActivityLevels();
@@ -243,41 +255,24 @@ export class ProfileSetup implements OnInit {
     this.applyFormColors();
   }
 
+  // Preview with the same rules the rest of the app uses.
   private applyFormColors(): void {
-    const themeElement = document.querySelector('.profile-theme') as HTMLElement;
+    const { themeProfile, ...form } = this.profileForm.getRawValue();
 
-    if (!themeElement) {
-      return;
-    }
-
-    const primaryColor = this.profileForm.get('primaryColor')?.value;
-    const secondaryColor = this.profileForm.get('secondaryColor')?.value;
-    const primaryFontColor = this.profileForm.get('primaryFontColor')?.value;
-    const secondaryFontColor = this.profileForm.get('secondaryFontColor')?.value;
-    const accentColor = this.profileForm.get('accentColor')?.value;
-
-    if (primaryColor) {
-      themeElement.style.setProperty('--primary-color', primaryColor);
-    }
-
-    if (secondaryColor) {
-      themeElement.style.setProperty('--secondary-color', secondaryColor);
-    }
-
-    if (primaryFontColor) {
-      themeElement.style.setProperty('--text-primary', primaryFontColor);
-    }
-
-    if (secondaryFontColor) {
-      themeElement.style.setProperty('--text-secondary', secondaryFontColor);
-    }
-
-    if (accentColor) {
-      themeElement.style.setProperty('--accent-color', accentColor);
-    }
+    applyThemeToDocument({
+      userId: '',
+      themeMode: themeProfile,
+      primaryColor: form.primaryColor,
+      secondaryColor: form.secondaryColor,
+      primaryFontColor: form.primaryFontColor,
+      secondaryFontColor: form.secondaryFontColor,
+      accentColor: form.accentColor,
+    });
   }
 
-  private submitProfileSetup(): void {
+  submitProfileSetup(): void {
+    this.resultError = '';
+    this.targetCalories = -1;
     const request: ProfileSetupRequest = {
       birthDate: this.profileForm.get('birthDate')?.value,
       gender: this.profileForm.get('gender')?.value,
@@ -289,7 +284,6 @@ export class ProfileSetup implements OnInit {
 
     this.profileSetupService.computeProfile(request).subscribe({
       next: (result) => {
-        console.log('PROFILE RESULT:', result);
 
         this.age = result.age;
         this.gender = result.gender;
@@ -308,12 +302,11 @@ export class ProfileSetup implements OnInit {
 
         this.cdr.detectChanges();
 
-        console.log('Target Calories:', this.targetCalories);
-        console.log('Activity Level:', this.activityLevelName);
-        console.log('Goal:', this.goalName);
       },
       error: (error) => {
         console.error('Profile Setup Error:', error);
+        this.resultError = 'Could not calculate your targets.';
+        this.cdr.detectChanges();
       },
     });
   }
@@ -549,7 +542,7 @@ export class ProfileSetup implements OnInit {
         data: {
           title: 'Complete Profile?',
           message: 'Are you sure you want to complete your profile?',
-          icon: '🎉',
+          icon: 'celebration',
           confirmText: 'Proceed to Dashboard',
           cancelText: 'Edit',
         },
@@ -686,6 +679,7 @@ export class ProfileSetup implements OnInit {
 
   private completeProfile(): void {
     this.isLoading = true;
+    this.saveError = '';
     this.cdr.detectChanges();
     const request: CompleteProfileRequest = {
       birthdate: this.profileForm.value.birthDate,
@@ -723,12 +717,10 @@ export class ProfileSetup implements OnInit {
       accentColor: this.profileForm.value.accentColor,
     };
 
-    console.log(request);
 
     this.completeProfileService.completeProfile(request).subscribe({
       next: (response: CompleteProfileResponse) => {
         this.isLoading = false;
-        console.log(response.message);
 
         // ==========================================
         // UPDATE PROFILE STATUS
@@ -746,6 +738,8 @@ export class ProfileSetup implements OnInit {
         console.error('Status:', error.status);
         console.error('Response:', error.error);
         console.error('Message:', error.message);
+        this.saveError = 'Could not save your profile. Please try again.';
+        this.cdr.detectChanges();
       },
     });
   }

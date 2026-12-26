@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
 import { UserTheme } from '../../models/theme/user-theme';
+import { applyThemeToDocument } from './theme-colors';
 
 @Injectable({
   providedIn: 'root',
@@ -11,7 +12,14 @@ import { UserTheme } from '../../models/theme/user-theme';
 export class ThemeService {
   private apiUrl = `${environment.apiUrl}/api/UserTheme`;
 
-  constructor(private http: HttpClient) {}
+  private current: UserTheme | null = null;
+
+  constructor(private http: HttpClient) {
+    // Follow the device while the app is open when the mode is "system".
+    window.matchMedia?.('(prefers-color-scheme: dark)')?.addEventListener?.('change', () => {
+      if (this.current?.themeMode === 'system') applyThemeToDocument(this.current);
+    });
+  }
 
   getUserTheme(username: string): Observable<UserTheme> {
     return this.http.get<UserTheme>(`${this.apiUrl}/${username}`);
@@ -22,34 +30,7 @@ export class ThemeService {
   }
 
   applyTheme(theme: UserTheme): void {
-    const root = document.documentElement;
-
-    root.style.setProperty('--primary-color', theme.primaryColor);
-    root.style.setProperty('--secondary-color', theme.secondaryColor);
-    root.style.setProperty('--accent-color', theme.accentColor);
-
-    const isDark =
-      theme.themeMode === 'dark' ||
-      (theme.themeMode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-
-    if (isDark) {
-      root.style.setProperty('--primary-font-color', '#FFFFFF');
-      root.style.setProperty('--secondary-font-color', '#9CA3AF');
-    } else {
-      root.style.setProperty('--primary-font-color', '#000000');
-      root.style.setProperty('--secondary-font-color', '#6B7280');
-    }
-
-    this.applyThemeMode(theme.themeMode);
-  }
-
-  private applyThemeMode(themeMode: string): void {
-    const root = document.documentElement;
-
-    const isDark =
-      themeMode === 'dark' ||
-      (themeMode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-
-    root.classList.toggle('dark', isDark);
+    this.current = theme;
+    applyThemeToDocument(theme);
   }
 }

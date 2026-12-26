@@ -32,3 +32,11 @@ export interface MealPlanRequest {
   endDate: string | null;
   details: MealPlanItem[];
 }
+
+export interface MealPlanDetails extends MealPlanRequest {
+  totalCalories: number | null;
+  totalProtein: number | null;
+  totalCarbs: number | null;
+  totalFat: number | null;
+  totalFiber: number | null;
+}

@@ -1,7 +1,11 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { environment } from '../../../environments/environment';
-import { MealPlanListResponse, MealPlanRequest } from '../../models/meal-plan/meal-plan';
+import {
+  MealPlanDetails,
+  MealPlanListResponse,
+  MealPlanRequest,
+} from '../../models/meal-plan/meal-plan';
 
 @Injectable({ providedIn: 'root' })
 export class MealPlanService {
@@ -9,11 +13,13 @@ export class MealPlanService {
   private readonly url = `${environment.apiUrl}/api/MealPlan`;
 
   list(pageNumber: number, pageSize: number, search: string) {
-    return this.http.get<MealPlanListResponse>(this.url, { params: { pageNumber, pageSize, search } });
+    return this.http.get<MealPlanListResponse>(this.url, {
+      params: { pageNumber, pageSize, search },
+    });
   }
 
   get(id: string) {
-    return this.http.get<MealPlanRequest>(`${this.url}/${encodeURIComponent(id)}`);
+    return this.http.get<MealPlanDetails>(`${this.url}/${encodeURIComponent(id)}`);
   }
 
   save(plan: MealPlanRequest, id?: string) {

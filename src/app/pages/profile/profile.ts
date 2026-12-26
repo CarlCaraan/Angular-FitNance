@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 import { ProfileService } from '../../services/profile/profile.service';
@@ -18,17 +18,20 @@ import { debounceTime, distinctUntilChanged, finalize, forkJoin, tap } from 'rxj
 
 import { AuthService } from '../../services/authentication/auth.service';
 import { LoadingService } from '../../services/loading/loading.service';
+import { MoneyVisibilityService } from '../../services/money-visibility/money-visibility.service';
+import { MatIconModule } from '@angular/material/icon';
 import { MatDialog } from '@angular/material/dialog';
 import { ConfirmDialog } from '../../components/dialogs/confirm-dialog/confirm-dialog';
 
 @Component({
   selector: 'app-profile',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, MatIconModule],
   templateUrl: './profile.html',
   styleUrl: './profile.css',
 })
 export class Profile implements OnInit {
+  readonly money = inject(MoneyVisibilityService);
   activityLevels: ActivityLevel[] = [];
   nutritionGoals: NutritionGoals[] = [];
 
@@ -37,6 +40,7 @@ export class Profile implements OnInit {
   profile: UserProfile | null = null;
   isSaving = false;
   public showSaved = signal(false);
+  readonly saveError = signal('');
 
   constructor(
     private fb: FormBuilder,
@@ -86,6 +90,8 @@ export class Profile implements OnInit {
       // NUTRITION TARGET
       // ==========================================
 
+      bmr: [{ value: null, disabled: true }],
+      tdee: [{ value: null, disabled: true }],
       targetCalories: [{ value: '', disabled: true }],
       targetProtein: [{ value: '', disabled: true }],
       targetCarbs: [{ value: '', disabled: true }],
@@ -137,7 +143,6 @@ export class Profile implements OnInit {
       return;
     }
 
-    console.log('Loading profile for:', username);
 
     // ==========================================
     // START GLOBAL LOADING
@@ -146,7 +151,6 @@ export class Profile implements OnInit {
 
     this.profileService.getProfile(username).subscribe({
       next: (profile: UserProfile) => {
-        console.log('PROFILE:', profile);
 
         this.profile = profile;
 
@@ -169,6 +173,8 @@ export class Profile implements OnInit {
             savingsGoal: profile.savingsGoal,
             currentSavings: profile.currentSavings,
 
+            bmr: profile.bmr,
+            tdee: profile.tdee,
             targetCalories: profile.targetCalories,
             targetProtein: profile.targetProtein,
             targetCarbs: profile.targetCarbs,
@@ -301,7 +307,6 @@ export class Profile implements OnInit {
       goalId: goalId,
     };
 
-    console.log('COMPUTE PROFILE REQUEST:', request);
 
     // ==========================================
     // START GLOBAL LOADING
@@ -315,7 +320,6 @@ export class Profile implements OnInit {
 
     this.profileService.computeTargets(request).subscribe({
       next: (response: ComputeProfileResponse) => {
-        console.log('COMPUTE PROFILE RESPONSE:', response);
 
         // ==========================================
         // UPDATE FORM WITH API RESPONSE
@@ -331,6 +335,10 @@ export class Profile implements OnInit {
             weight: response.weight,
 
             currentBMI: this.calculateBMI(response.height, response.weight),
+
+            bmr: response.bmr,
+
+            tdee: response.tdee,
 
             targetCalories: response.targetCalories,
 
@@ -399,7 +407,6 @@ export class Profile implements OnInit {
       return;
     }
 
-    console.log('PROFILE FORM:', formValue);
 
     const request: UpdateProfileRequest = {
       birthdate: formValue.birthdate,
@@ -417,6 +424,8 @@ export class Profile implements OnInit {
       savingsGoal: formValue.savingsGoal,
       currentSavings: formValue.currentSavings,
 
+      bmr: formValue.bmr,
+      tdee: formValue.tdee,
       targetCalories: formValue.targetCalories,
       targetProtein: formValue.targetProtein,
       targetCarbs: formValue.targetCarbs,
@@ -427,7 +436,6 @@ export class Profile implements OnInit {
       lastName: formValue.lastName,
     };
 
-    console.log('UPDATE PROFILE REQUEST:', request);
 
     // Ipakita muna ang confirmation dialog bago baguhin ang profile.
     const dialogRef = this.dialog.open(ConfirmDialog, {
@@ -436,7 +444,7 @@ export class Profile implements OnInit {
       data: {
         title: 'Update Profile?',
         message: 'Are you sure you want to save these changes to your profile?',
-        icon: '👤',
+        icon: 'person',
         confirmText: 'Update Profile',
         cancelText: 'Cancel',
       },
@@ -464,6 +472,7 @@ export class Profile implements OnInit {
     // ==========================================
 
     this.loadingService.start();
+    this.saveError.set('');
 
     this.profileService
       .updateProfile(username, request)
@@ -478,7 +487,6 @@ export class Profile implements OnInit {
       )
       .subscribe({
         next: (response) => {
-          console.log('PROFILE UPDATED:', response);
           // ==========================================
           // SHOW SAVED MESSAGE
           // ==========================================
@@ -496,6 +504,7 @@ export class Profile implements OnInit {
 
         error: (error) => {
           console.error('UPDATE PROFILE ERROR:', error);
+          this.saveError.set('Could not save your profile. Please try again.');
         },
       });
   }

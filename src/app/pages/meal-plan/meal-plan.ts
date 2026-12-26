@@ -98,7 +98,8 @@ export class MealPlan implements OnInit {
         data: {
           title: 'Delete Meal Plan',
           message: `Delete "${plan.planName}" and all its food items?`,
-          icon: '🗑️',
+          icon: 'delete_outline',
+          danger: true,
           confirmText: 'Delete',
           cancelText: 'Cancel',
         },

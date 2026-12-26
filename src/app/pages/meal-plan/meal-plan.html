@@ -1,6 +1,8 @@
-<div class="min-h-screen p-4 bg-[var(--background-color)] text-[var(--primary-font-color)]">
-  <div class="mb-4 flex items-center justify-between gap-3">
-    <h1 class="text-lg font-bold">Meal Plan</h1>
+<div class="p-4 md:px-10 md:py-8 bg-[var(--background-color)] text-[var(--primary-font-color)]">
+  <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="text-2xl font-extrabold">Meal Plan</h1>
+    </div>
     <button matButton="elevated" type="button" [disabled]="busy()" (click)="open({ mode: 'add' })">
       <mat-icon>add</mat-icon>
       Add Meal Plan
@@ -29,10 +31,13 @@
     </p>
   } @else {
     <div
+      tabindex="0"
+      role="region"
+      aria-label="Meal plans"
       class="overflow-x-auto rounded-lg border border-[var(--border-color)] bg-[var(--surface-color)]"
     >
       <table class="w-full text-left text-xs text-[var(--primary-font-color)]">
-        <thead class="bg-[var(--accent-color)] text-[var(--primary-font-color)]">
+        <thead class="table-head">
           <tr class="border-b border-[var(--border-color)]">
             <th scope="col" class="p-3">Plan name</th>
             <th scope="col" class="p-3">Start date</th>
@@ -71,6 +76,7 @@
                 </button>
                 <button
                   matIconButton
+                  class="danger-icon"
                   type="button"
                   [attr.aria-label]="'Delete ' + plan.planName"
                   [disabled]="busy()"
@@ -92,6 +98,7 @@
     </div>
   }
   <mat-paginator
+    class="mt-2 rounded-lg"
     aria-label="Meal plan pages"
     [disabled]="busy() || loadError()"
     [length]="totalCount()"
