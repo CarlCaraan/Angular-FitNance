@@ -6,14 +6,13 @@ import { LoginService } from '../../../services/authentication/login.service';
 import { AuthService } from '../../../services/authentication/auth.service';
 import { LoginRequest } from '../../../models/authentication/authentication';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [RouterLink, ReactiveFormsModule, MatProgressBarModule, MatIconModule],
+  imports: [RouterLink, ReactiveFormsModule, MatProgressBarModule],
   templateUrl: './login.html',
-  styleUrl: './login.css',
+  styleUrl: '../auth.css',
 })
 export class Login {
   // Dito natin ilalagay ang login form.
@@ -76,6 +75,7 @@ export class Login {
 
     const request: LoginRequest = this.loginForm.value;
 
+    this.errorMessage.set('');
     this.isLoading.set(true);
 
     // console.log('🔥 isLoading SET TO:', this.isLoading());

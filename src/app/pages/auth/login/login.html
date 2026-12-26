@@ -1,159 +1,82 @@
-@if (isLoading()) {
-<div class="fixed top-0 left-0 w-full z-50">
-    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
-</div>
-}
+<main class="package">
 
-<main class="min-h-dvh flex items-center justify-center px-4 bg-[var(--background-color)]">
+    <!-- The FitNance mark, printed large on the package -->
+    <svg class="mark" viewBox="4 3 9 10" aria-hidden="true">
+        <path d="M4 3h9v3H7v7H4z" />
+        <path class="mark-square" d="M8 7h3v3H8z" />
+    </svg>
 
-    <div
-        class="w-full max-w-md  p-8 bg-[var(--surface-color)] border-2 border-[var(--rule-color)]">
+    <div class="label">
 
-        <!-- Logo -->
-        <div class="text-center mb-8">
+        <h1>FitNance</h1>
 
-            <img src="favicon.svg" alt="" width="48" height="48" class="mx-auto mb-3" />
-        <h1 class="text-3xl font-black text-[var(--primary-font-color)]">
-                Fit<span class="text-[var(--link-color)]">Nance</span>
-            </h1>
+        <p class="summary">Plan meals, reach fitness goals and keep an eye on your savings.</p>
 
-            <p class="text-sm mt-1 text-[var(--secondary-font-color)]">
-                Track. Improve. Become better.
-            </p>
-
+        <!-- The heavy bar of the label. It moves while logging in. -->
+        <div class="bar">
+            @if (isLoading()) {
+            <mat-progress-bar mode="indeterminate" aria-label="Logging in"></mat-progress-bar>
+            }
         </div>
-
 
         <!-- Login Form -->
         <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
 
-
             <!-- Success Message -->
             @if (loginSuccessMessage()) {
-            <div role="status" class="mb-5 flex items-center justify-between gap-3 rounded-lg border border-current py-1 pr-1 pl-3 text-[var(--success-color)]">
-                <p class="py-2 text-sm">{{ loginSuccessMessage() }}</p>
-                <button type="button" (click)="loginSuccessMessage.set('')" aria-label="Dismiss message" class="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-lg">&times;</button>
+            <div role="status" class="message success">
+                <p>{{ loginSuccessMessage() }}</p>
+                <button type="button" (click)="loginSuccessMessage.set('')" aria-label="Dismiss message">&times;</button>
             </div>
             }
-
-
 
             <!-- Error Message -->
             @if (errorMessage()) {
-            <div role="alert" class="mb-5 flex items-center justify-between gap-3 rounded-lg border border-current py-1 pr-1 pl-3 text-[var(--danger-color)]">
-                <p class="py-2 text-sm">{{ errorMessage() }}</p>
-                <button type="button" (click)="errorMessage.set('')" aria-label="Dismiss message" class="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-lg">&times;</button>
+            <div role="alert" class="message error">
+                <p>{{ errorMessage() }}</p>
+                <button type="button" (click)="errorMessage.set('')" aria-label="Dismiss message">&times;</button>
             </div>
             }
 
-
             <!-- Username -->
-            <div class="mb-5">
-
-                <label for="username" class="block text-sm font-medium
-                 text-[var(--primary-font-color)] mb-2">
-                    Username
-                </label>
-
-                <input id="username" type="text" formControlName="username" autocomplete="username" autocapitalize="none" placeholder="Enter your username" class="w-full px-4 py-3 rounded-lg
-                 bg-[var(--surface-color)]
-                 text-[var(--primary-font-color)]
-                 border border-[var(--border-color)]
-                 placeholder:text-[var(--secondary-font-color)]" />
-
-                <!-- Username Validation -->
-                @if (
-                loginForm.get('username')?.invalid &&
-                loginForm.get('username')?.touched
-                ) {
-                <p class="mt-1 text-sm text-[var(--danger-color)]">
-                    Username is required.
-                </p>
-                }
-
+            @let usernameInvalid = loginForm.get('username')?.invalid && loginForm.get('username')?.touched;
+            <div class="row" [class.invalid]="usernameInvalid">
+                <label for="username">Username</label>
+                <input id="username" type="text" formControlName="username" autocomplete="username" autocapitalize="none"
+                    spellcheck="false" [attr.aria-invalid]="usernameInvalid ? 'true' : null"
+                    [attr.aria-describedby]="usernameInvalid ? 'username-error' : null" />
             </div>
-
+            @if (usernameInvalid) {
+            <p id="username-error" class="field-error">Username is required.</p>
+            }
 
             <!-- Password -->
-            <div class="mb-6">
-
-                <label for="password" class="block text-sm font-medium
-                 text-[var(--primary-font-color)] mb-2">
-                    Password
-                </label>
-
-                <!-- Password Input -->
-                <div class="relative">
-
-                    <input id="password" [type]="hide() ? 'password' : 'text'" formControlName="password" autocomplete="current-password"
-                        placeholder="Enter your password" class="w-full px-4 py-3 pr-12 rounded-lg
-                   bg-[var(--surface-color)]
-                   text-[var(--primary-font-color)]
-                   border border-[var(--border-color)]
-                   placeholder:text-[var(--secondary-font-color)]" />
-
-                    <!-- Eye Button -->
-                    <button type="button" class="absolute inset-y-0 right-0 flex w-12 cursor-pointer items-center justify-center rounded-lg
-                   text-[var(--secondary-font-color)]
-                   hover:text-[var(--primary-color)]" (click)="clickEvent($event)"
-                        [attr.aria-label]="hide() ? 'Show password' : 'Hide password'" [attr.aria-pressed]="!hide()">
-                        <mat-icon>
-                            {{ hide() ? 'visibility_off' : 'visibility' }}
-                        </mat-icon>
-                    </button>
-
-                </div>
-
-                <!-- Password Validation -->
-                @if (
-                loginForm.get('password')?.invalid &&
-                loginForm.get('password')?.touched
-                ) {
-                <p class="mt-1 text-sm text-[var(--danger-color)]">
-                    Password is required.
-                </p>
-                }
-
+            @let passwordInvalid = loginForm.get('password')?.invalid && loginForm.get('password')?.touched;
+            <div class="row" [class.invalid]="passwordInvalid">
+                <label for="password">Password</label>
+                <input id="password" [type]="hide() ? 'password' : 'text'" formControlName="password"
+                    autocomplete="current-password" [attr.aria-invalid]="passwordInvalid ? 'true' : null"
+                    [attr.aria-describedby]="passwordInvalid ? 'password-error' : null" />
+                <button type="button" class="reveal" (click)="clickEvent($event)"
+                    [attr.aria-label]="hide() ? 'Show password' : 'Hide password'">
+                    {{ hide() ? 'Show' : 'Hide' }}
+                </button>
             </div>
+            @if (passwordInvalid) {
+            <p id="password-error" class="field-error">Password is required.</p>
+            }
 
-
-            <!-- Login Button -->
-            <button type="submit" [disabled]="isLoading()" class="w-full bg-[var(--primary-color)]
-               text-[var(--on-primary-color)] py-3 rounded-lg
-               font-semibold
-               hover:opacity-90
-               transition duration-200
-               cursor-pointer
-               disabled:opacity-60
-               disabled:cursor-not-allowed">
-
-                @if (isLoading()) {
-                Logging in...
-                } @else {
-                Login
-                }
-
+            <button type="submit" class="submit" [disabled]="isLoading()">
+                {{ isLoading() ? 'Logging in...' : 'Log in' }}
             </button>
 
         </form>
 
-
         <!-- Signup -->
-        <div class="text-center mt-6">
-
-            <p class="text-sm text-[var(--secondary-font-color)]">
-                Don't have an account?
-            </p>
-
-            <a routerLink="/register" class="inline-block mt-2
-               text-[var(--link-color)]
-               font-semibold
-               hover:underline
-               cursor-pointer">
-                Sign Up
-            </a>
-
-        </div>
+        <p class="switch">
+            Don't have an account?
+            <a routerLink="/register">Sign up</a>
+        </p>
 
     </div>
 </main>

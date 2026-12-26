@@ -17,7 +17,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
   standalone: true,
   imports: [RouterLink, ReactiveFormsModule, MatProgressBarModule],
   selector: 'app-register',
-  styleUrl: './register.css',
+  styleUrl: '../auth.css',
   templateUrl: './register.html',
 })
 export class Register {
@@ -72,6 +72,7 @@ export class Register {
 
     const request: RegisterRequest = this.registerForm.value;
 
+    this.errorMessage.set('');
     this.isLoading = true;
 
 

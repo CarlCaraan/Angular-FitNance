@@ -1,274 +1,140 @@
-@if (isLoading) {
-<div class="fixed top-0 left-0 w-full z-50">
-  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
-</div>
-}
+<main class="package">
 
-<main class="min-h-dvh flex items-center justify-center px-4 py-6
-         bg-[var(--background-color)]">
-  <div class="w-full max-w-md  p-6
-           bg-[var(--surface-color)]
-           border-2 border-[var(--rule-color)]">
+    <!-- The FitNance mark, printed large on the package -->
+    <svg class="mark" viewBox="4 3 9 10" aria-hidden="true">
+        <path d="M4 3h9v3H7v7H4z" />
+        <path class="mark-square" d="M8 7h3v3H8z" />
+    </svg>
 
-    <!-- Logo -->
-    <div class="text-center mb-6">
+    <div class="label">
 
-      <img src="favicon.svg" alt="" width="48" height="48" class="mx-auto mb-3" />
-        <h1 class="text-3xl font-black text-[var(--primary-font-color)]">
-        Fit<span class="text-[var(--link-color)]">Nance</span>
-      </h1>
+        <h1>FitNance</h1>
 
-      <p class="text-sm text-[var(--secondary-font-color)] mt-1">
-        Create your account
-      </p>
+        <p class="summary">Create your account</p>
 
-    </div>
+        <!-- The heavy bar of the label. It moves while signing up. -->
+        <div class="bar">
+            @if (isLoading) {
+            <mat-progress-bar mode="indeterminate" aria-label="Creating account"></mat-progress-bar>
+            }
+        </div>
 
+        <!-- Register Form -->
+        <form class="sign-up" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
 
-    <!-- Register Form -->
-    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
-
-      <!-- Error Message -->
-      @if (errorMessage()) {
-            <div role="alert" class="mb-5 flex items-center justify-between gap-3 rounded-lg border border-current py-1 pr-1 pl-3 text-[var(--danger-color)]">
-                <p class="py-2 text-sm">{{ errorMessage() }}</p>
-                <button type="button" (click)="errorMessage.set('')" aria-label="Dismiss message" class="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-lg">&times;</button>
+            <!-- Error Message -->
+            @if (errorMessage()) {
+            <div role="alert" class="message error">
+                <p>{{ errorMessage() }}</p>
+                <button type="button" (click)="errorMessage.set('')" aria-label="Dismiss message">&times;</button>
             </div>
             }
 
+            <!-- First name -->
+            @let firstNameInvalid = registerForm.get('firstName')?.invalid && registerForm.get('firstName')?.touched;
+            <div class="row" [class.invalid]="firstNameInvalid">
+                <label for="firstName">First name</label>
+                <input id="firstName" formControlName="firstName" type="text" autocomplete="given-name"
+                    [attr.aria-invalid]="firstNameInvalid ? 'true' : null"
+                    [attr.aria-describedby]="firstNameInvalid ? 'firstName-error' : null" />
+            </div>
+            @if (firstNameInvalid) {
+            <p id="firstName-error" class="field-error">
+                First name is required.
+            </p>
+            }
 
-      <div class="grid gap-x-3 sm:grid-cols-2">
+            <!-- Last name -->
+            @let lastNameInvalid = registerForm.get('lastName')?.invalid && registerForm.get('lastName')?.touched;
+            <div class="row" [class.invalid]="lastNameInvalid">
+                <label for="lastName">Last name</label>
+                <input id="lastName" formControlName="lastName" type="text" autocomplete="family-name"
+                    [attr.aria-invalid]="lastNameInvalid ? 'true' : null"
+                    [attr.aria-describedby]="lastNameInvalid ? 'lastName-error' : null" />
+            </div>
+            @if (lastNameInvalid) {
+            <p id="lastName-error" class="field-error">
+                Last name is required.
+            </p>
+            }
 
-      <!-- First Name -->
-      <div class="mb-3">
+            <!-- Middle name -->
+            <div class="row">
+                <label for="middleName">Middle name</label>
+                <input id="middleName" formControlName="middleName" type="text" autocomplete="additional-name" placeholder="Optional" />
+            </div>
 
-        <label for="firstName" class="block text-sm font-medium
-                 text-[var(--primary-font-color)] mb-1">
-          First Name
-        </label>
+            <!-- Username -->
+            @let usernameInvalid = registerForm.get('username')?.invalid && registerForm.get('username')?.touched;
+            <div class="row" [class.invalid]="usernameInvalid">
+                <label for="username">Username</label>
+                <input id="username" formControlName="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false"
+                    [attr.aria-invalid]="usernameInvalid ? 'true' : null"
+                    [attr.aria-describedby]="usernameInvalid ? 'username-error' : null" />
+            </div>
+            @if (usernameInvalid) {
+            <p id="username-error" class="field-error">
+                @if (registerForm.get('username')?.hasError('required')) {
+                Username is required.
+                } @else if (registerForm.get('username')?.hasError('minlength')) {
+                Username must be at least 4 characters.
+                } @else {
+                Username cannot exceed 50 characters.
+                }
+            </p>
+            }
 
-        <input id="firstName" type="text" formControlName="firstName" autocomplete="given-name"
-          placeholder="Enter your first name" class="w-full px-3 py-2.5 text-sm rounded-lg
-                 bg-[var(--surface-color)]
-                 text-[var(--primary-font-color)]
-                 border border-[var(--border-color)]
-                 placeholder:text-[var(--secondary-font-color)]" />
+            <!-- Password -->
+            @let passwordInvalid = registerForm.get('password')?.invalid && registerForm.get('password')?.touched;
+            <div class="row" [class.invalid]="passwordInvalid">
+                <label for="password">Password</label>
+                <input id="password" formControlName="password" [type]="showPassword() ? 'text' : 'password'" autocomplete="new-password" placeholder="Min. 8 characters"
+                    [attr.aria-invalid]="passwordInvalid ? 'true' : null"
+                    [attr.aria-describedby]="passwordInvalid ? 'password-error' : null" />
+                <button type="button" class="reveal" (click)="showPassword.set(!showPassword())"
+                    [attr.aria-label]="showPassword() ? 'Hide passwords' : 'Show passwords'">
+                    {{ showPassword() ? 'Hide' : 'Show' }}
+                </button>
+            </div>
+            @if (passwordInvalid) {
+            <p id="password-error" class="field-error">
+                @if (registerForm.get('password')?.hasError('required')) {
+                Password is required.
+                } @else {
+                Password must be at least 8 characters.
+                }
+            </p>
+            }
 
-        @if (
-        registerForm.get('firstName')?.touched &&
-        registerForm.get('firstName')?.hasError('required')
-        ) {
-        <p class="text-xs text-[var(--danger-color)] mt-1">
-          First name is required.
+            <!-- Confirm password -->
+            @let confirmPasswordInvalid = registerForm.get('confirmPassword')?.touched && (registerForm.get('confirmPassword')?.invalid || registerForm.hasError('passwordMismatch'));
+            <div class="row" [class.invalid]="confirmPasswordInvalid">
+                <label for="confirmPassword">Confirm<span class="sr-only"> password</span></label>
+                <input id="confirmPassword" formControlName="confirmPassword" [type]="showPassword() ? 'text' : 'password'" autocomplete="new-password"
+                    [attr.aria-invalid]="confirmPasswordInvalid ? 'true' : null"
+                    [attr.aria-describedby]="confirmPasswordInvalid ? 'confirmPassword-error' : null" />
+            </div>
+            @if (confirmPasswordInvalid) {
+            <p id="confirmPassword-error" class="field-error">
+                @if (registerForm.get('confirmPassword')?.hasError('required')) {
+                Please confirm your password.
+                } @else {
+                Passwords do not match.
+                }
+            </p>
+            }
+
+            <button type="submit" class="submit" [disabled]="isLoading">
+                {{ isLoading ? 'Creating account...' : 'Create account' }}
+            </button>
+
+        </form>
+
+        <!-- Login -->
+        <p class="switch">
+            Already have an account?
+            <a routerLink="/login">Log in</a>
         </p>
-        }
-
-      </div>
-
-
-      <!-- Last Name -->
-      <div class="mb-3">
-
-        <label for="lastName" class="block text-sm font-medium
-                 text-[var(--primary-font-color)] mb-1">
-          Last Name
-        </label>
-
-        <input id="lastName" type="text" formControlName="lastName" autocomplete="family-name"
-          placeholder="Enter your last name" class="w-full px-3 py-2.5 text-sm rounded-lg
-                 bg-[var(--surface-color)]
-                 text-[var(--primary-font-color)]
-                 border border-[var(--border-color)]
-                 placeholder:text-[var(--secondary-font-color)]" />
-
-        @if (
-        registerForm.get('lastName')?.touched &&
-        registerForm.get('lastName')?.hasError('required')
-        ) {
-        <p class="text-xs text-[var(--danger-color)] mt-1">
-          Last name is required.
-        </p>
-        }
-
-      </div>
-
-      </div>
-
-
-      <!-- Middle Name -->
-      <div class="mb-3">
-
-        <label for="middleName" class="block text-sm font-medium
-                 text-[var(--primary-font-color)] mb-1">
-          Middle Name <span class="font-normal text-[var(--secondary-font-color)]">(optional)</span>
-        </label>
-
-        <input id="middleName" type="text" formControlName="middleName" autocomplete="additional-name"
-          placeholder="Enter your middle name" class="w-full px-3 py-2.5 text-sm rounded-lg
-                 bg-[var(--surface-color)]
-                 text-[var(--primary-font-color)]
-                 border border-[var(--border-color)]
-                 placeholder:text-[var(--secondary-font-color)]" />
-
-      </div>
-
-
-      <!-- Username -->
-      <div class="mb-3">
-
-        <label for="username" class="block text-sm font-medium
-                 text-[var(--primary-font-color)] mb-1">
-          Username
-        </label>
-
-        <input id="username" type="text" formControlName="username" autocomplete="username" autocapitalize="none"
-          placeholder="Create a username" class="w-full px-3 py-2.5 text-sm rounded-lg
-                 bg-[var(--surface-color)]
-                 text-[var(--primary-font-color)]
-                 border border-[var(--border-color)]
-                 placeholder:text-[var(--secondary-font-color)]" />
-
-        @if (registerForm.get('username')?.touched) {
-
-        @if (registerForm.get('username')?.hasError('required')) {
-        <p class="text-xs text-[var(--danger-color)] mt-1">
-          Username is required.
-        </p>
-        }
-
-        @if (registerForm.get('username')?.hasError('minlength')) {
-        <p class="text-xs text-[var(--danger-color)] mt-1">
-          Username must be at least 4 characters.
-        </p>
-        }
-
-        @if (registerForm.get('username')?.hasError('maxlength')) {
-        <p class="text-xs text-[var(--danger-color)] mt-1">
-          Username cannot exceed 50 characters.
-        </p>
-        }
-
-        }
-
-      </div>
-
-
-      <!-- Password -->
-      <div class="mb-3">
-
-        <label for="password" class="block text-sm font-medium
-                 text-[var(--primary-font-color)] mb-1">
-          Password
-        </label>
-
-        <input id="password" [type]="showPassword() ? 'text' : 'password'" formControlName="password" autocomplete="new-password"
-          placeholder="Create a password" class="w-full px-3 py-2.5 text-sm rounded-lg
-                 bg-[var(--surface-color)]
-                 text-[var(--primary-font-color)]
-                 border border-[var(--border-color)]
-                 placeholder:text-[var(--secondary-font-color)]" />
-
-        @if (registerForm.get('password')?.touched) {
-
-        @if (registerForm.get('password')?.hasError('required')) {
-        <p class="text-xs text-[var(--danger-color)] mt-1">
-          Password is required.
-        </p>
-        }
-
-        @if (registerForm.get('password')?.hasError('minlength')) {
-        <p class="text-xs text-[var(--danger-color)] mt-1">
-          Password must be at least 8 characters.
-        </p>
-        }
-
-        }
-
-      </div>
-
-
-      <!-- Confirm Password -->
-      <div class="mb-5">
-
-        <label for="confirmPassword" class="block text-sm font-medium
-                 text-[var(--primary-font-color)] mb-1">
-          Confirm Password
-        </label>
-
-        <input id="confirmPassword" [type]="showPassword() ? 'text' : 'password'" formControlName="confirmPassword" autocomplete="new-password"
-          placeholder="Confirm your password" class="w-full px-3 py-2.5 text-sm rounded-lg
-                 bg-[var(--surface-color)]
-                 text-[var(--primary-font-color)]
-                 border border-[var(--border-color)]
-                 placeholder:text-[var(--secondary-font-color)]" />
-
-        @if (registerForm.get('confirmPassword')?.touched) {
-
-        @if (
-        registerForm.get('confirmPassword')?.hasError('required')
-        ) {
-        <p class="text-xs text-[var(--danger-color)] mt-1">
-          Please confirm your password.
-        </p>
-        }
-
-        @if (
-        !registerForm.get('confirmPassword')?.hasError('required') &&
-        registerForm.hasError('passwordMismatch')
-        ) {
-        <p class="text-xs text-[var(--danger-color)] mt-1">
-          Passwords do not match.
-        </p>
-        }
-
-        }
-
-      </div>
-
-
-      <label class="mb-5 flex w-fit cursor-pointer items-center gap-2 text-sm text-[var(--primary-font-color)]">
-        <input type="checkbox" class="h-4 w-4" [checked]="showPassword()" (change)="showPassword.set(!showPassword())" />
-        Show passwords
-      </label>
-
-
-      <!-- Register Button -->
-      <button type="submit" [disabled]="isLoading" class="w-full bg-[var(--primary-color)]
-               text-[var(--on-primary-color)] py-2.5 rounded-lg
-               text-sm font-semibold
-               hover:opacity-90
-               transition duration-200
-               cursor-pointer
-               disabled:opacity-60
-               disabled:cursor-not-allowed">
-
-        @if (isLoading) {
-        Creating Account...
-        } @else {
-        Create Account
-        }
-
-      </button>
-
-    </form>
-
-
-    <!-- Login -->
-    <div class="text-center mt-5">
-
-      <p class="text-xs text-[var(--secondary-font-color)]">
-        Already have an account?
-      </p>
-
-      <a routerLink="/login" class="inline-block mt-1
-               text-sm text-[var(--link-color)]
-               font-semibold
-               hover:underline
-               cursor-pointer">
-        Login
-      </a>
 
     </div>
-
-  </div>
 </main>

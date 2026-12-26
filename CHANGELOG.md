@@ -2,6 +2,16 @@
 
 Notable changes to the FitNance website. Versions follow [Semantic Versioning](https://semver.org).
 
+## Unreleased
+
+### Changed
+
+- Login and Sign up pages look like a nutrition label on a FitNance package.
+
+### Fixed
+
+- The last error no longer stays on screen while logging in or signing up again.
+
 ## 1.0.0 - 2026-12-26
 
 The first numbered version. It needs version 1.0.0 of the API.
